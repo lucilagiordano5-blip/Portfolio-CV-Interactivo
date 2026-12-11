@@ -1,0 +1,3015 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucila Pilar Giordano — Software Developer & Digital Operations</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Rose & Obsidian Palette -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            blush: {
+              50: '#fff5f7',
+              100: '#ffe4ea',
+              200: '#fecdd8',
+            },
+            obsidian: {
+              900: '#191116',
+              950: '#100a0e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Theme Persistence (Prevents flash on load) -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('cv_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <style>
+    /* Subtle radial pink glow background */
+    .bg-rose-mesh {
+      background-image:
+        radial-gradient(at 15% 10%, rgba(244, 63, 94, 0.12) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(236, 72, 153, 0.10) 0px, transparent 45%);
+    }
+    .dark .bg-rose-mesh {
+      background-image:
+        radial-gradient(at 15% 10%, rgba(244, 63, 94, 0.18) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(219, 39, 119, 0.14) 0px, transparent 45%);
+    }
+
+    /* Clean A4 PDF Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      section {
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+        page-break-inside: avoid;
+      }
+      article, .rounded-3xl {
+        box-shadow: none !important;
+        border: 1px solid #fecdd8 !important;
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-blush-50 text-slate-800 dark:bg-obsidian-950 dark:text-slate-100 bg-rose-mesh transition-colors duration-300 antialiased selection:bg-rose-500 selection:text-white">
+
+  <!-- =======================================================================
+       TOP NAVIGATION BAR
+       ======================================================================= -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-blush-50/80 dark:bg-obsidian-950/80 border-b border-rose-200/70 dark:border-rose-900/40 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Initials -->
+      <a href="#about" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white font-display font-extrabold text-sm flex items-center justify-center shadow-md shadow-rose-500/25 group-hover:scale-105 transition-transform">
+          LG
+        </span>
+        <span class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white hidden sm:inline">
+          Lucila Giordano
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" data-i18n="nav_about" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">Sobre mí</a>
+        <a href="#projects" data-i18n="nav_projects" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">Proyectos</a>
+        <a href="#experience" data-i18n="nav_experience" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">Experiencia</a>
+        <a href="#skills" data-i18n="nav_skills" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">Stack & Redes</a>
+      </nav>
+
+      <!-- Action Controls (Language, Theme, PDF) -->
+      <div class="flex items-center gap-2">
+        <!-- Language Toggle ES / EN -->
+        <button
+          id="langToggle"
+          type="button"
+          aria-label="Cambiar idioma"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-obsidian-900 border border-rose-200 dark:border-rose-800/70 text-rose-700 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950 transition-colors cursor-pointer"
+        >
+          <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+          <span id="langLabel">ES</span>
+        </button>
+
+        <!-- Theme Toggle Light / Dark -->
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Cambiar tema claro u oscuro"
+          class="p-2 rounded-xl bg-white dark:bg-obsidian-900 border border-rose-200 dark:border-rose-800/70 text-rose-600 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950 transition-colors cursor-pointer"
+        >
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+
+        <!-- Download CV PDF -->
+        <button
+          id="downloadPdfBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-sm shadow-rose-500/25 transition-colors cursor-pointer"
+        >
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span data-i18n="btn_pdf">Descargar CV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6">
+
+    <!-- =====================================================================
+         HERO / ABOUT SECTION
+         ===================================================================== -->
+    <section id="about" class="py-12 sm:py-20">
+      <div class="rounded-3xl p-6 sm:p-10 lg:p-12 bg-white/85 dark:bg-obsidian-900/85 border border-rose-200/80 dark:border-rose-900/50 shadow-xl shadow-rose-500/5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100/90 dark:bg-rose-950/90 border border-rose-200 dark:border-rose-800/70 text-rose-700 dark:text-rose-300 text-xs font-semibold mb-5">
+              <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+              <span data-i18n="hero_status">Disponible para oportunidades IT & proyectos web</span>
+            </div>
+
+            <p data-i18n="hero_greeting" class="text-sm font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-1">
+              Hola, soy
+            </p>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 dark:text-white tracking-tight mb-3">
+              Lucila Pilar Giordano
+            </h1>
+            <p data-i18n="hero_subtitle" class="text-base sm:text-lg font-semibold text-rose-700 dark:text-rose-300 mb-4">
+              Técnica Superior en Desarrollo de Software • Full-Stack Web, QA & Gestión Digital
+            </p>
+            <p data-i18n="hero_bio" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-7">
+              Combino el desarrollo de aplicaciones web modernas (Python/Django, JavaScript/TypeScript, React/Next.js y bases de datos relacionales) con experiencia práctica en diseño UX/UI, aseguramiento de calidad (QA), redes e infraestructura, y gestión operativa.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3 no-print">
+              <a
+                href="https://wa.me/5493584818813"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white shadow-md shadow-rose-500/25 transition-all"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span data-i18n="btn_contact_wsp">Hablemos por WhatsApp</span>
+              </a>
+
+              <button
+                id="copyEmailBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold bg-rose-50 dark:bg-obsidian-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 hover:bg-rose-100 dark:hover:bg-rose-950 transition-colors cursor-pointer"
+              >
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                <span data-i18n="btn_copy_email">Copiar Email</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Social Links & Quick Contact Card -->
+          <div class="lg:w-80 shrink-0 rounded-2xl p-5 bg-blush-50/90 dark:bg-obsidian-950/90 border border-rose-200/80 dark:border-rose-900/50 space-y-3">
+            <div class="flex items-center gap-3 pb-3 border-b border-rose-200/70 dark:border-rose-900/40">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white font-display font-extrabold text-lg flex items-center justify-center shadow-md">
+                LG
+              </div>
+              <div>
+                <p class="font-display font-bold text-sm text-slate-900 dark:text-white">Río Cuarto, Córdoba</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Argentina • Remoto / Híbrido</p>
+              </div>
+            </div>
+
+            <a
+              href="https://www.linkedin.com/in/lucilagiordano27"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-rose-200/70 dark:border-rose-900/40 hover:border-rose-400 dark:hover:border-rose-600 transition-colors group"
+            >
+              <span class="flex items-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <i data-lucide="linkedin" class="w-4 h-4 text-rose-600 dark:text-rose-400"></i>
+                LinkedIn (/lucilagiordano27)
+              </span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-rose-500"></i>
+            </a>
+
+            <a
+              href="https://github.com/lucilagiordano5-blip"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-rose-200/70 dark:border-rose-900/40 hover:border-rose-400 dark:hover:border-rose-600 transition-colors group"
+            >
+              <span class="flex items-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <i data-lucide="github" class="w-4 h-4 text-rose-600 dark:text-rose-400"></i>
+                GitHub (@lucilagiordano5-blip)
+              </span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-rose-500"></i>
+            </a>
+
+            <a
+              href="https://spotwebcm.netlify.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-rose-200/70 dark:border-rose-900/40 hover:border-rose-400 dark:hover:border-rose-600 transition-colors group"
+            >
+              <span class="flex items-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <i data-lucide="globe" class="w-4 h-4 text-rose-600 dark:text-rose-400"></i>
+                Spot Web Portfolio
+              </span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-rose-500"></i>
+            </a>
+
+            <div class="pt-1 text-[11px] text-slate-500 dark:text-slate-400 space-y-1">
+              <p class="flex items-center gap-2">
+                <i data-lucide="mail" class="w-3.5 h-3.5 text-rose-500"></i>
+                lucilagiordano5@gmail.com
+              </p>
+              <p class="flex items-center gap-2">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-rose-500"></i>
+                +54 9 358 481-8813
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         FEATURED PROJECTS SECTION
+         ===================================================================== -->
+    <section id="projects" class="py-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p data-i18n="projects_kicker" class="text-xs font-bold uppercase tracking-widest text-rose-600 dark:text-rose-400 mb-1">
+            Portafolio
+          </p>
+          <h2 data-i18n="projects_title" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+            Proyectos Destacados
+          </h2>
+          <p data-i18n="projects_subtitle" class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+            Aplicaciones web, plataformas full-stack y soluciones digitales desarrolladas.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2 no-print">
+          <button
+            type="button"
+            data-filter="all"
+            data-i18n="filter_all"
+            class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white shadow-sm transition-colors cursor-pointer"
+          >
+            Todos
+          </button>
+          <button
+            type="button"
+            data-filter="fullstack"
+            data-i18n="filter_fullstack"
+            class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-obsidian-900 text-slate-700 dark:text-rose-200 border border-rose-200 dark:border-rose-800/70 transition-colors cursor-pointer"
+          >
+            Full-Stack
+          </button>
+          <button
+            type="button"
+            data-filter="web"
+            data-i18n="filter_web"
+            class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-obsidian-900 text-slate-700 dark:text-rose-200 border border-rose-200 dark:border-rose-800/70 transition-colors cursor-pointer"
+          >
+            Web & UX/UI
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- =====================================================================
+         EXPERIENCE & EDUCATION SECTION
+         ===================================================================== -->
+    <section id="experience" class="py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Experience Column -->
+        <div class="rounded-3xl p-6 sm:p-8 bg-white/85 dark:bg-obsidian-900/85 border border-rose-200/80 dark:border-rose-900/50 shadow-sm">
+          <p data-i18n="exp_kicker" class="text-xs font-bold uppercase tracking-widest text-rose-600 dark:text-rose-400 mb-1">
+            Experiencia
+          </p>
+          <h2 data-i18n="exp_title" class="font-display font-extrabold text-2xl text-slate-900 dark:text-white mb-6">
+            Trayectoria Profesional
+          </h2>
+          <div id="experienceList" class="space-y-6"></div>
+        </div>
+
+        <!-- Education Column -->
+        <div class="rounded-3xl p-6 sm:p-8 bg-white/85 dark:bg-obsidian-900/85 border border-rose-200/80 dark:border-rose-900/50 shadow-sm">
+          <p data-i18n="edu_kicker" class="text-xs font-bold uppercase tracking-widest text-rose-600 dark:text-rose-400 mb-1">
+            Formación
+          </p>
+          <h2 data-i18n="edu_title" class="font-display font-extrabold text-2xl text-slate-900 dark:text-white mb-6">
+            Educación Académica
+          </h2>
+          <div id="educationList" class="space-y-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SKILLS & NETWORKING SECTION
+         ===================================================================== -->
+    <section id="skills" class="py-12">
+      <div class="mb-8">
+        <p data-i18n="skills_kicker" class="text-xs font-bold uppercase tracking-widest text-rose-600 dark:text-rose-400 mb-1">
+          Tecnologías
+        </p>
+        <h2 data-i18n="skills_title" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+          Stack Técnico, Redes & Herramientas
+        </h2>
+      </div>
+
+      <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="mt-12 border-t border-rose-200/80 dark:border-rose-900/50 bg-white/70 dark:bg-obsidian-900/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <h3 data-i18n="footer_cta_title" class="font-display font-bold text-lg text-slate-900 dark:text-white">
+          ¿Trabajamos juntos?
+        </h3>
+        <p data-i18n="footer_cta_sub" class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+          Conectemos en LinkedIn, revisá mis repositorios en GitHub o escribime directo.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 no-print">
+        <a
+          href="https://www.linkedin.com/in/lucilagiordano27"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="p-2.5 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 hover:bg-rose-200 dark:hover:bg-rose-900 transition-colors"
+        >
+          <i data-lucide="linkedin" class="w-5 h-5"></i>
+        </a>
+        <a
+          href="https://github.com/lucilagiordano5-blip"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          class="p-2.5 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 hover:bg-rose-200 dark:hover:bg-rose-900 transition-colors"
+        >
+          <i data-lucide="github" class="w-5 h-5"></i>
+        </a>
+        <a
+          href="https://wa.me/5493584818813"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          class="p-2.5 rounded-xl bg-rose-600 text-white hover:bg-rose-500 transition-colors"
+        >
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-6 text-center sm:text-left text-xs text-slate-500 dark:text-slate-400">
+      © 2026 Lucila Pilar Giordano. <span data-i18n="footer_rights">Diseñado y desarrollado con paleta Rose & Obsidian.</span>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-rose-600 text-white text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2.5 no-print"
+  >
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-400 dark:text-white shrink-0"></i>
+    <span id="toastMessage">Correo copiado al portapapeles</span>
+  </div>
+
+  <!-- =======================================================================
+       MODAL PARA PROBAR LA DEMO INTERACTIVA DE MR. PATITAS
+       ======================================================================= -->
+  <div
+    id="demoModal"
+    role="dialog"
+    aria-modal="true"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 bg-slate-950/75 backdrop-blur-sm no-print"
+  >
+    <div class="w-full max-w-6xl h-[90vh] rounded-3xl bg-white dark:bg-obsidian-900 border border-rose-200 dark:border-rose-800/70 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-rose-200/80 dark:border-rose-900/50 flex items-center justify-between gap-3 bg-blush-50/90 dark:bg-obsidian-950/90">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 shrink-0" data-i18n="demo_modal_badge">
+            Vista Previa Interactiva (SPA)
+          </span>
+          <h3 id="demoModalTitle" class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
+            Mr. Patitas
+          </h3>
+        </div>
+
+        <button
+          type="button"
+          id="closeDemoModalBtn"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition-colors cursor-pointer shrink-0"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+          <span data-i18n="demo_modal_close">Cerrar Demo</span>
+        </button>
+      </div>
+
+      <div class="flex-1 bg-white relative">
+        <iframe
+          id="demoSandboxFrame"
+          title="Demo interactiva del proyecto"
+          class="w-full h-full border-0"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       1. AQUÍ VA EL CÓDIGO DE TU SPA "MR. PATITAS" (PARA EL BOTÓN DEMO)
+       ======================================================================= -->
+  <template id="spa-mr-patitas">
+    <!DOCTYPE html>
+    <html lang="es" class="h-full bg-slate-50">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Mr. Patitas | Red Comunitaria de Mascotas - Río Cuarto</title>
+      <base href="https://raw.githack.com/LucilaGiordano/Mr.Patitas/main/" />
+      <meta name="theme-color" content="#FF6B35">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+      <script src="https://cdn.tailwindcss.com"></script>
+      <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                brand: {
+                  50: '#FFF4EE',
+                  100: '#FFE4D6',
+                  200: '#FFC4A8',
+                  300: '#FFA37A',
+                  400: '#FF8757',
+                  500: '#FF6B35',
+                  600: '#E05320',
+                  700: '#BA3E13',
+                  800: '#942E0C',
+                  900: '#6E1F07',
+                }
+              },
+              fontFamily: {
+                sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                heading: ['Poppins', 'sans-serif'],
+              }
+            }
+          }
+        }
+      </script>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+      <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+      <style>
+        /* ========================================================
+           MR. PATITAS - SISTEMA DE DISEÑO Y ESTILOS EMBEBIDOS
+           ======================================================== */
+        :root {
+          --brand-50: #FFF4EE;
+          --brand-100: #FFE4D6;
+          --brand-200: #FFC4A8;
+          --brand-300: #FFA37A;
+          --brand-400: #FF8757;
+          --brand-500: #FF5A26;
+          --brand-600: #E05320;
+          --brand-700: #BA3E13;
+          --brand-800: #942E0C;
+          --brand-900: #6E1F07;
+          --font-heading: 'Poppins', sans-serif;
+          --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        html, body {
+          font-family: var(--font-body);
+          -webkit-tap-highlight-color: transparent;
+          color: #1e293b;
+          background-color: #f8fafc;
+          max-width: 100%;
+          overflow-x: hidden !important;
+          position: relative;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading {
+          font-family: var(--font-heading);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--brand-500); }
+
+        .spa-view {
+          display: none !important;
+          opacity: 0;
+          transform: translateY(8px);
+          transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .spa-view.active {
+          display: block !important;
+          opacity: 1 !important;
+          transform: translateY(0) !important;
+        }
+
+        #view-welcome.active {
+          display: flex !important;
+          min-height: 100vh;
+          opacity: 1 !important;
+          transform: translateY(0) !important;
+        }
+
+        .touch-target {
+          min-height: 44px;
+          min-width: 44px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .glass-header {
+          background: rgba(255, 255, 255, 0.94);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+        }
+
+        .glass-bottom-bar {
+          background: rgba(255, 255, 255, 0.97);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+        }
+
+        .pill-lost-alert {
+          transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+          position: relative;
+        }
+
+        .pill-lost-alert:hover {
+          background-color: #FEF2F2 !important;
+          color: #DC2626 !important;
+          border-color: #F87171 !important;
+          box-shadow: 0 4px 14px -2px rgba(220, 38, 38, 0.25);
+          transform: translateY(-1px);
+        }
+
+        .pill-lost-alert.active {
+          background-color: #DC2626 !important;
+          color: #FFFFFF !important;
+          border-color: #DC2626 !important;
+          box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        .quick-access-lost { transition: all 0.25s ease; }
+        .quick-access-lost:hover {
+          background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(255, 107, 53, 0.1)) !important;
+          border-color: #EF4444 !important;
+          box-shadow: 0 8px 24px -4px rgba(239, 68, 68, 0.2);
+          transform: translateY(-2px);
+        }
+
+        .badge-lost { background-color: #FEF2F2; color: #DC2626; border: 1px solid rgba(220, 38, 38, 0.2); }
+        .badge-found { background-color: #ECFDF5; color: #059669; border: 1px solid rgba(16, 185, 129, 0.2); }
+        .badge-adopt { background-color: #F5F3FF; color: #7C3AED; border: 1px solid rgba(124, 58, 237, 0.2); }
+
+        .custom-map-pin {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 9999px;
+          box-shadow: 0 4px 14px rgba(255, 107, 53, 0.4);
+          transition: transform 0.2s ease;
+        }
+        .custom-map-pin:hover { transform: scale(1.15); }
+
+        .leaflet-popup-content-wrapper {
+          border-radius: 1.25rem;
+          padding: 0;
+          overflow: hidden;
+          box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.15), 0 8px 12px -6px rgba(0, 0, 0, 0.08);
+          border: 1px solid #f1f5f9;
+        }
+        .leaflet-popup-content { margin: 0 !important; line-height: 1.4; }
+
+        @keyframes modalFadeIn {
+          from { opacity: 0; transform: scale(0.96) translateY(6px); }
+          to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal-enter { animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        #view-welcome {
+          position: fixed !important;
+          inset: 0 !important;
+          width: 100vw !important;
+          height: 100vh !important;
+          z-index: 45 !important;
+        }
+        #view-welcome:not(.active), #view-welcome.hidden { display: none !important; }
+      </style>
+    </head>
+    <body class="min-h-full flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+      <!-- VISTA 0: PANTALLA DE BIENVENIDA -->
+      <div id="view-welcome" class="spa-view active fixed inset-0 z-50 bg-gradient-to-br from-brand-50 via-white to-amber-50/40 flex flex-col justify-between p-6 overflow-y-auto">
+        <div class="flex items-center justify-between max-w-6xl mx-auto w-full pt-4">
+          <span class="text-xs font-mono font-semibold text-slate-500 bg-white/90 backdrop-blur px-3.5 py-1 rounded-full border border-slate-200 shadow-xs flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Río Cuarto · Red Activa
+          </span>
+          <span class="text-xs text-brand-600 font-heading font-bold">EFI Giordano & Tallone 2026</span>
+        </div>
+
+        <div class="max-w-3xl mx-auto w-full text-center my-auto py-10">
+          <div class="relative w-28 h-28 sm:w-36 sm:h-36 mx-auto mb-6">
+            <div class="w-full h-full rounded-3xl bg-white shadow-2xl shadow-brand-500/20 p-4 flex items-center justify-center border-4 border-brand-500/20 transform hover:scale-105 transition-transform duration-300">
+              <img src="assets/logo.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Isotipo Mr. Patitas" class="w-full h-full object-contain">
+              <div style="display:none;" class="w-full h-full items-center justify-center text-5xl">🐶</div>
+            </div>
+            <div class="absolute -bottom-2 -right-2 bg-brand-500 text-white rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center shadow-lg text-base">
+              🐾
+            </div>
+          </div>
+
+          <h1 class="font-heading font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight leading-tight">
+            Mr. Patitas
+          </h1>
+          <p class="font-heading font-semibold text-brand-600 text-base sm:text-xl mt-1.5">
+            Mascota Local · Red Comunitaria
+          </p>
+
+          <p class="text-sm sm:text-base text-slate-600 mt-4 leading-relaxed max-w-lg mx-auto">
+            Conectamos a la comunidad de Río Cuarto para que las mascotas perdidas vuelvan rápidamente a sus hogares, promoviendo la adopción responsable y el comercio de proximidad.
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-8 max-w-lg mx-auto text-center">
+            <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-xs">
+              <span class="text-2xl">🚨</span>
+              <span class="text-xs font-heading font-bold text-slate-800 block mt-1">Alertas en Mapa</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-xs">
+              <span class="text-2xl">💛</span>
+              <span class="text-xs font-heading font-bold text-slate-800 block mt-1">Adopciones</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-xs">
+              <span class="text-2xl">🛍️</span>
+              <span class="text-xs font-heading font-bold text-slate-800 block mt-1">Marketplace</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-md mx-auto w-full space-y-3 pb-6">
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="openAuthModal('login')" class="py-3.5 px-4 bg-brand-500 hover:bg-brand-600 text-white font-heading font-bold text-sm rounded-2xl shadow-lg shadow-brand-500/25 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-arrow-right-to-bracket"></i> Iniciar Sesión
+            </button>
+            <button onclick="openAuthModal('register')" class="py-3.5 px-4 bg-white hover:bg-slate-50 text-slate-800 font-heading font-bold text-sm rounded-2xl border border-slate-200 shadow-xs transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-user-plus"></i> Registrarse
+            </button>
+          </div>
+
+          <button onclick="navigateTo('home')" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-heading font-semibold text-sm rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+            <span>Continuar como Invitado</span>
+            <i class="fa-solid fa-arrow-right text-xs text-slate-400"></i>
+          </button>
+
+          <p class="text-center text-[11px] text-slate-500 pt-1">
+            Navegación libre por catálogo, detalles, mapa y marketplace.
+          </p>
+        </div>
+      </div>
+
+      <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+      <header id="appTopBar" class="hidden sticky top-0 z-40 w-full glass-header border-b border-slate-200/80 shadow-xs">
+        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+          <div onclick="navigateTo('home')" class="flex items-center gap-3 cursor-pointer group shrink-0">
+            <div class="w-10 h-10 rounded-2xl bg-brand-50 border border-brand-200 p-1.5 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+              <img src="assets/logo.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" alt="Mr. Patitas" class="w-full h-full object-contain">
+              <span style="display:none;">🐾</span>
+            </div>
+            <div>
+              <span class="font-heading font-extrabold text-lg sm:text-xl text-slate-900 tracking-tight leading-none block">Mr. Patitas</span>
+              <span class="text-[10px] text-brand-600 font-heading font-semibold uppercase tracking-wider block mt-0.5">Río Cuarto · Mascotas</span>
+            </div>
+          </div>
+
+          <nav id="desktopNavLinks" class="hidden md:flex items-center gap-1 lg:gap-2">
+            <button onclick="navigateTo('home')" id="dnav-home" class="px-3.5 py-2 rounded-xl text-xs font-heading font-semibold text-brand-600 bg-brand-50 transition">Inicio</button>
+            <button onclick="navigateTo('map')" id="dnav-map" class="px-3.5 py-2 rounded-xl text-xs font-heading font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Mapa Comunitario</button>
+            <button onclick="navigateTo('adoptions')" id="dnav-adoptions" class="px-3.5 py-2 rounded-xl text-xs font-heading font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Adopciones</button>
+            <button onclick="navigateTo('marketplace')" id="dnav-marketplace" class="px-3.5 py-2 rounded-xl text-xs font-heading font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Marketplace</button>
+            <button onclick="navigateTo('favorites')" id="dnav-favorites" class="px-3.5 py-2 rounded-xl text-xs font-heading font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">Guardados</button>
+          </nav>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="relative">
+              <select id="zoneSelectDropdown" onchange="handleZoneChange(this.value)" class="appearance-none pl-7 pr-8 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-full border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer transition">
+                <option value="Todas" selected>📍 Todas las zonas</option>
+                <option value="Centro">📍 Centro</option>
+                <option value="Banda Norte">📍 Banda Norte</option>
+                <option value="Alberdi">📍 Alberdi</option>
+                <option value="Macrocentro">📍 Macrocentro</option>
+                <option value="Sur">📍 Sur / Bimaco</option>
+              </select>
+              <i class="fa-solid fa-chevron-down absolute right-3 top-3 text-[10px] text-slate-400 pointer-events-none"></i>
+            </div>
+
+            <button onclick="openNotificationsModal()" class="relative w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition" title="Alertas barriales">
+              <i class="fa-regular fa-bell text-sm"></i>
+              <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-brand-500 ring-2 ring-white"></span>
+            </button>
+
+            <button onclick="openCartModal()" class="relative w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition" title="Ver carrito">
+              <i class="fa-solid fa-cart-shopping text-sm"></i>
+              <span id="cartCountBadge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-brand-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">0</span>
+            </button>
+
+            <button onclick="handleGeneralPublish('lost')" class="hidden lg:flex items-center gap-1.5 px-4 py-2 bg-brand-500 hover:bg-brand-600 text-white font-heading font-bold text-xs rounded-full shadow-xs transition">
+              <i class="fa-solid fa-plus"></i> Publicar
+            </button>
+
+            <div id="headerUserPill"></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 md:pb-16">
+        <section id="view-home" class="spa-view active space-y-8">
+          <div class="bg-gradient-to-r from-orange-50 via-white to-amber-50 rounded-3xl p-6 sm:p-10 border border-orange-100 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-heading font-bold bg-brand-50 text-brand-600 border border-brand-200 mb-3">
+                <i class="fa-solid fa-location-dot"></i> Red Comunitaria de Río Cuarto
+              </span>
+              <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
+                Ayudemos a que vuelvan a casa.
+              </h2>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Reportá extravíos en tu barrio, localizá avistamientos en el mapa interactivo o encontrá a tu próximo compañero en adopción responsable.
+              </p>
+            </div>
+            <div class="shrink-0 flex flex-col sm:flex-row gap-3">
+              <button onclick="handleGeneralPublish('lost')" class="px-6 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-heading font-bold text-sm rounded-2xl shadow-lg shadow-brand-500/25 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-plus"></i> Publicar Mascota
+              </button>
+              <button onclick="navigateTo('map')" class="px-5 py-3.5 bg-white hover:bg-slate-50 text-slate-700 font-heading font-semibold text-sm rounded-2xl border border-slate-200 shadow-xs transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-map-location-dot text-brand-500"></i> Ver en Mapa
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+              <div class="relative flex-1">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                  <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                </div>
+                <input type="text" id="homeSearchInput" placeholder="Buscar por nombre, raza, barrio o características..." class="w-full pl-11 pr-10 py-3.5 bg-white rounded-2xl border border-slate-200 shadow-xs text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
+                <button id="searchClearBtn" onclick="clearSearchInput()" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
+                  <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+              </div>
+              <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none shrink-0">
+                <button id="cat-pill-all" onclick="setCategoryFilter('all')" class="cat-pill px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-900 text-white shadow-xs transition">Todos</button>
+                <button id="cat-pill-lost" onclick="setCategoryFilter('lost')" class="cat-pill pill-lost-alert px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-700 border border-slate-200 hover:border-red-400 transition">🚨 Perdidos</button>
+                <button id="cat-pill-found" onclick="setCategoryFilter('found')" class="cat-pill px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-700 border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-700 transition">🐾 Encontrados</button>
+                <button id="cat-pill-adoption" onclick="setCategoryFilter('adoption')" class="cat-pill px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-700 border border-slate-200 hover:border-purple-400 hover:bg-purple-50 hover:text-purple-700 transition">💛 En Adopción</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div onclick="setCategoryFilter('lost')" class="quick-access-lost p-5 rounded-3xl bg-white border border-slate-200/90 shadow-xs cursor-pointer group flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-500 border border-red-100 flex items-center justify-center text-xl shadow-xs group-hover:scale-105 transition-transform">🚨</div>
+                  <button onclick="event.stopPropagation(); handleGeneralPublish('lost')" class="text-[11px] font-bold text-red-600 bg-red-50 hover:bg-red-100 px-2.5 py-1 rounded-lg border border-red-200 transition">+ Publicar</button>
+                </div>
+                <h3 class="font-heading font-bold text-slate-900 text-sm sm:text-base mt-3">Mascotas Perdidas</h3>
+                <span class="text-xs text-red-600 font-semibold block mt-0.5">Ver alertas activas</span>
+              </div>
+            </div>
+
+            <div onclick="setCategoryFilter('found')" class="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-xs cursor-pointer hover:border-emerald-400 hover:bg-emerald-50/20 transition-all group flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center text-xl shadow-xs group-hover:scale-105 transition-transform">🐾</div>
+                  <button onclick="event.stopPropagation(); handleGeneralPublish('found')" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-200 transition">+ Publicar</button>
+                </div>
+                <h3 class="font-heading font-bold text-slate-900 text-sm sm:text-base mt-3">Encontradas</h3>
+                <span class="text-xs text-emerald-600 font-semibold block mt-0.5">En tránsito seguro</span>
+              </div>
+            </div>
+
+            <div onclick="navigateTo('adoptions')" class="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-xs cursor-pointer hover:border-purple-400 hover:bg-purple-50/20 transition-all group flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 border border-purple-100 flex items-center justify-center text-xl shadow-xs group-hover:scale-105 transition-transform">💛</div>
+                  <button onclick="event.stopPropagation(); handleGeneralPublish('adoption')" class="text-[11px] font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200 transition">+ Publicar</button>
+                </div>
+                <h3 class="font-heading font-bold text-slate-900 text-sm sm:text-base mt-3">Adopciones</h3>
+                <span class="text-xs text-purple-600 font-semibold block mt-0.5">Buscando hogar</span>
+              </div>
+            </div>
+
+            <div onclick="navigateTo('marketplace')" class="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-xs cursor-pointer hover:border-blue-400 hover:bg-blue-50/20 transition-all group flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center text-xl shadow-xs group-hover:scale-105 transition-transform">🛍️</div>
+                  <button onclick="event.stopPropagation(); handlePublishMarketplace()" class="text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-lg border border-blue-200 transition">+ Publicar</button>
+                </div>
+                <h3 class="font-heading font-bold text-slate-900 text-sm sm:text-base mt-3">Marketplace</h3>
+                <span class="text-xs text-blue-600 font-semibold block mt-0.5">Productos & Turnos</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h3 class="font-heading font-bold text-slate-900 text-xl sm:text-2xl">Mascotas en Río Cuarto</h3>
+                <p id="petCountLabel" class="text-xs text-slate-500 mt-0.5">Cargando publicaciones...</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="resetHomeFilters()" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition">
+                  <i class="fa-solid fa-arrow-rotate-right text-[10px]"></i> Reestablecer
+                </button>
+                <button onclick="navigateTo('map')" class="px-4 py-2 bg-brand-50 hover:bg-brand-100 text-brand-600 border border-brand-200 text-xs font-heading font-bold rounded-full transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-map-location-dot"></i> Ver en Mapa
+                </button>
+              </div>
+            </div>
+            <div id="petListContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+          </div>
+        </section>
+
+        <section id="view-detail" class="spa-view pb-12">
+          <div id="petDetailContainer"></div>
+        </section>
+
+        <section id="view-map" class="spa-view space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-heading font-bold text-2xl sm:text-3xl text-slate-900">Mapa Comunitario Interactivo</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">Geolocalización de mascotas y centros veterinarios en Río Cuarto</p>
+            </div>
+            <button onclick="centerMapOnUser()" class="px-4 py-2 bg-white border border-slate-200 hover:border-brand-500 text-slate-700 text-xs font-semibold rounded-full shadow-xs flex items-center gap-2 transition self-start sm:self-auto">
+              <i class="fa-solid fa-crosshairs text-brand-500"></i> Centrar en Centro de Río Cuarto
+            </button>
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+            <button onclick="refreshMapMarkers('all')" id="map-btn-all" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold whitespace-nowrap shadow-xs">Todos los puntos</button>
+            <button onclick="refreshMapMarkers('lost')" id="map-btn-lost" class="pill-lost-alert px-4 py-2 rounded-full bg-white text-red-600 border border-red-200 text-xs font-semibold whitespace-nowrap hover:bg-red-50">🚨 Mascotas Perdidas</button>
+            <button onclick="refreshMapMarkers('found')" id="map-btn-found" class="px-4 py-2 rounded-full bg-white text-emerald-600 border border-emerald-200 text-xs font-semibold whitespace-nowrap hover:bg-emerald-50">🐾 Mascotas Encontradas</button>
+            <button onclick="refreshMapMarkers('vets')" id="map-btn-vets" class="px-4 py-2 rounded-full bg-white text-blue-600 border border-blue-200 text-xs font-semibold whitespace-nowrap hover:bg-blue-50">🏥 Clínicas Veterinarias 24hs</button>
+          </div>
+          <div class="relative w-full h-[520px] sm:h-[620px] rounded-3xl overflow-hidden border border-slate-200 shadow-md">
+            <div id="leafletMapContainer" class="w-full h-full"></div>
+          </div>
+        </section>
+
+        <section id="view-adoptions" class="spa-view space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-heading font-bold text-2xl sm:text-3xl text-slate-900">Adopciones Responsables</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">Conectamos animales rescatados con familias de Río Cuarto</p>
+            </div>
+            <button onclick="handleGeneralPublish('adoption')" class="px-5 py-2.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-heading font-bold rounded-2xl shadow-md transition flex items-center gap-2 self-start sm:self-auto">
+              <i class="fa-solid fa-plus"></i> Publicar en Adopción
+            </button>
+          </div>
+          <div class="p-5 rounded-3xl bg-purple-50 border border-purple-100 flex items-center gap-4">
+            <span class="text-3xl">🏡</span>
+            <div>
+              <h4 class="font-heading font-bold text-purple-900 text-sm">Compromiso Ético de Adopción</h4>
+              <p class="text-xs text-purple-800/90 mt-0.5 leading-relaxed">
+                Adoptar es un acto de amor y responsabilidad. Todos los animales se entregan con vacunación al día y compromiso obligatorio de castración.
+              </p>
+            </div>
+          </div>
+          <div id="adoptionsListContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </section>
+
+        <section id="view-marketplace" class="spa-view space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-heading font-bold text-2xl sm:text-3xl text-slate-900">Marketplace Local</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">Comercio de cercanía y servicios profesionales en Río Cuarto</p>
+            </div>
+            <div class="flex items-center gap-3 self-start sm:self-auto">
+              <div class="flex rounded-2xl bg-slate-200/80 p-1 border border-slate-200">
+                <button id="marketTabProducts" onclick="switchMarketplaceTab('products')" class="px-4 py-2 rounded-xl font-heading font-bold text-xs bg-brand-500 text-white shadow-xs transition flex items-center gap-2">
+                  <i class="fa-solid fa-bag-shopping"></i> Productos
+                </button>
+                <button id="marketTabServices" onclick="switchMarketplaceTab('services')" class="px-4 py-2 rounded-xl font-heading font-semibold text-xs text-slate-600 hover:text-slate-900 transition flex items-center gap-2">
+                  <i class="fa-solid fa-stethoscope"></i> Servicios & Turnos
+                </button>
+              </div>
+              <button onclick="handlePublishMarketplace()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-heading font-bold text-xs rounded-2xl shadow-xs transition flex items-center gap-1.5">
+                <i class="fa-solid fa-plus"></i> Publicar
+              </button>
+            </div>
+          </div>
+          <div id="marketViewProducts" class="space-y-6">
+            <div id="marketplaceProductsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+          </div>
+          <div id="marketViewServices" class="hidden space-y-6">
+            <div id="marketplaceServicesContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+          </div>
+        </section>
+
+        <section id="view-profile" class="spa-view space-y-6">
+          <div id="profileContentContainer"></div>
+        </section>
+
+        <section id="view-favorites" class="spa-view space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-heading font-bold text-2xl sm:text-3xl text-slate-900">Mascotas Guardadas</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Seguimiento personal de avisos y alertas de la comunidad</p>
+            </div>
+            <button onclick="navigateTo('home')" class="text-xs font-heading font-semibold text-brand-600 hover:underline">Explorar más mascotas</button>
+          </div>
+          <div id="favoritesListContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+      </main>
+
+      <footer class="hidden md:block bg-white border-t border-slate-200 mt-auto py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-brand-50 border border-brand-200 p-1 flex items-center justify-center">
+              <img src="assets/logo.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" alt="Mr. Patitas" class="w-full h-full object-contain">
+              <span style="display:none;">🐾</span>
+            </div>
+            <div>
+              <span class="font-heading font-bold text-slate-900 text-sm block">Mr. Patitas · Río Cuarto</span>
+              <span class="text-xs text-slate-400">Entrega Final Integradora (EFI) - Giordano & Tallone</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-6 text-xs text-slate-500 font-medium">
+            <button onclick="navigateTo('home')" class="hover:text-brand-600 transition">Inicio</button>
+            <button onclick="navigateTo('map')" class="hover:text-brand-600 transition">Mapa</button>
+            <button onclick="navigateTo('adoptions')" class="hover:text-brand-600 transition">Adopciones</button>
+            <button onclick="navigateTo('marketplace')" class="hover:text-brand-600 transition">Tienda</button>
+            <button onclick="openNotificationsModal()" class="hover:text-brand-600 transition">Alertas</button>
+          </div>
+          <div class="text-xs text-slate-400 font-mono">Río Cuarto, Córdoba · Argentina</div>
+        </div>
+      </footer>
+
+      <nav id="appBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-bottom-bar border-t border-slate-200/80 shadow-lg">
+        <div class="max-w-md mx-auto px-4 h-16 flex items-center justify-around">
+          <button id="nav-btn-home" onclick="navigateTo('home')" class="touch-target flex flex-col items-center justify-center text-brand-500 font-semibold transition">
+            <i class="fa-solid fa-house text-lg"></i><span class="text-[10px] mt-1 font-heading">Inicio</span>
+          </button>
+          <button id="nav-btn-map" onclick="navigateTo('map')" class="touch-target flex flex-col items-center justify-center text-slate-500 hover:text-slate-800 transition">
+            <i class="fa-solid fa-map-location-dot text-lg"></i><span class="text-[10px] mt-1 font-heading">Mapa</span>
+          </button>
+          <button id="nav-btn-adoptions" onclick="navigateTo('adoptions')" class="touch-target flex flex-col items-center justify-center text-slate-500 hover:text-slate-800 transition">
+            <i class="fa-solid fa-heart text-lg"></i><span class="text-[10px] mt-1 font-heading">Adopción</span>
+          </button>
+          <button id="nav-btn-marketplace" onclick="navigateTo('marketplace')" class="touch-target flex flex-col items-center justify-center text-slate-500 hover:text-slate-800 transition">
+            <i class="fa-solid fa-store text-lg"></i><span class="text-[10px] mt-1 font-heading">Tienda</span>
+          </button>
+          <button id="nav-btn-profile" onclick="navigateTo('profile')" class="touch-target flex flex-col items-center justify-center text-slate-500 hover:text-slate-800 transition">
+            <i class="fa-regular fa-user text-lg"></i><span class="text-[10px] mt-1 font-heading">Perfil</span>
+          </button>
+        </div>
+      </nav>
+
+      <div id="fabReportBtn" class="md:hidden fixed bottom-20 right-5 z-30 pointer-events-none">
+        <button onclick="handleGeneralPublish('lost')" class="pointer-events-auto py-3.5 px-5 bg-brand-500 hover:bg-brand-600 active:bg-brand-700 text-white font-heading font-bold text-xs rounded-full shadow-2xl shadow-brand-500/40 border-2 border-white/40 transform hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+          <i class="fa-solid fa-plus text-sm"></i><span>Publicar</span>
+        </button>
+      </div>
+
+      <!-- 1. MODAL DE AUTENTICACIÓN -->
+      <div id="authModal" class="modal-container hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-5 animate-modal-enter my-8">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-2xl bg-brand-50 border border-brand-200 p-1 flex items-center justify-center">🐾</div>
+              <div>
+                <h3 class="font-heading font-extrabold text-lg text-slate-900 leading-tight">Acceso Requerido</h3>
+                <span class="text-[11px] text-slate-400">Comunidad Mr. Patitas</span>
+              </div>
+            </div>
+            <button onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start gap-2.5">
+            <i class="fa-solid fa-shield-cat text-amber-600 text-sm mt-0.5 shrink-0"></i>
+            <div>
+              <strong class="font-semibold block">Acción Protegida:</strong>
+              <span id="authModalReason">Para publicar alertas comunitarias o contactar directamente a los dueños, por favor iniciá sesión o registrate.</span>
+            </div>
+          </div>
+          <div class="flex rounded-2xl bg-slate-100 p-1 border border-slate-200">
+            <button id="modalTabLogin" onclick="switchAuthModalTab('login')" class="flex-1 py-2 rounded-xl font-heading font-bold text-xs bg-white text-slate-900 shadow-xs transition">Iniciar Sesión</button>
+            <button id="modalTabRegister" onclick="switchAuthModalTab('register')" class="flex-1 py-2 rounded-xl font-heading font-semibold text-xs text-slate-600 hover:text-slate-900 transition">Crear Cuenta</button>
+          </div>
+          <div id="modalSubViewLogin" class="space-y-4">
+            <form id="modalLoginForm" onsubmit="handleModalLogin(event)" class="space-y-3 text-xs">
+              <div><label class="font-semibold text-slate-700 block mb-1">Correo Electrónico *</label><input type="email" id="loginEmail" required placeholder="tu@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200"></div>
+              <div><label class="font-semibold text-slate-700 block mb-1">Contraseña *</label><input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200"></div>
+              <button type="submit" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-heading font-bold text-xs rounded-xl shadow-md transition">Iniciar Sesión</button>
+            </form>
+            <div class="pt-2 border-t border-slate-100 space-y-2">
+              <span class="text-[11px] text-slate-400 font-medium block">⚡ Atajos para evaluación rápida:</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="fillDemoCredentials('vecino')" class="py-1.5 px-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 rounded-lg text-[11px] font-semibold text-left transition">👤 Cuenta Vecino</button>
+                <button type="button" onclick="fillDemoCredentials('veterinario')" class="py-1.5 px-2.5 bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-700 rounded-lg text-[11px] font-semibold text-left transition">🏥 Cuenta Veterinaria</button>
+              </div>
+            </div>
+          </div>
+          <div id="modalSubViewRegister" class="hidden space-y-4">
+            <form id="modalRegisterForm" onsubmit="handleModalRegister(event)" class="space-y-3 text-xs">
+              <div><label class="font-semibold text-slate-700 block mb-1">Nombre Completo *</label><input type="text" id="regName" required placeholder="Ej. Lucila Tallone" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200"></div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="font-semibold text-slate-700 block mb-1">Correo *</label><input type="email" id="regEmail" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200"></div>
+                <div><label class="font-semibold text-slate-700 block mb-1">WhatsApp *</label><input type="tel" id="regPhone" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200"></div>
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Barrio de Río Cuarto *</label>
+                <select id="regBarrio" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
+                  <option value="Centro">Centro</option>
+                  <option value="Banda Norte">Banda Norte</option>
+                  <option value="Alberdi">Alberdi</option>
+                  <option value="Macrocentro">Macrocentro</option>
+                  <option value="Sur / Bimaco">Sur / Bimaco</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="font-semibold text-slate-700 block mb-1">Contraseña *</label><input type="password" id="regPassword" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200"></div>
+                <div><label class="font-semibold text-slate-700 block mb-1">Confirmar *</label><input type="password" id="regPasswordConfirm" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200"></div>
+              </div>
+              <div><label class="font-semibold text-slate-700 block mb-1">Tipo de Perfil</label><div class="grid grid-cols-3 gap-2"><input type="radio" name="regRole" value="vecino" checked></div></div>
+              <button type="submit" class="w-full py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-heading font-bold text-xs rounded-xl shadow-md transition">Crear Cuenta e Ingresar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MODAL CONTACTO WHATSAPP -->
+      <div id="contactModal" class="modal-container hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl"><i class="fa-brands fa-whatsapp"></i></div>
+            <button onclick="closeContactModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Contactar por <span id="contactModalPetName">Mascota</span></h3>
+          <p class="text-xs text-slate-500">WhatsApp Directo: <span id="contactModalPhone" class="font-mono font-bold text-slate-800"></span></p>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 italic">"<span id="contactModalMessage"></span>"</div>
+          <a id="contactModalWhatsappBtn" target="_blank" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-lg"></i> Abrir WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- 3. MODAL REPORTE MASCOTA -->
+      <div id="reportModal" class="modal-container hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 my-8">
+          <div class="flex items-center justify-between">
+            <h3 class="font-heading font-bold text-lg text-slate-900">📢 Crear Publicación</h3>
+            <button onclick="closeReportModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <form id="reportForm" class="space-y-3 text-xs">
+            <div><label class="font-semibold text-slate-700 block mb-1">Sección *</label><select id="reportPetType" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white"><option value="lost">🚨 Mascota Perdida</option><option value="found">🐾 Mascota Encontrada</option><option value="adoption">💛 En Adopción</option></select></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="font-semibold text-slate-700 block mb-1">Nombre *</label><input type="text" id="reportPetName" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200"></div>
+              <div><label class="font-semibold text-slate-700 block mb-1">Especie *</label><select id="reportPetSpecies" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white"><option value="perro">Perro</option><option value="gato">Gato</option><option value="otro">Otro</option></select></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="font-semibold text-slate-700 block mb-1">Zona *</label><select id="reportPetZone" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white"><option value="Centro">Centro</option><option value="Banda Norte">Banda Norte</option><option value="Alberdi">Alberdi</option><option value="Macrocentro">Macrocentro</option><option value="Sur">Sur / Bimaco</option></select></div>
+              <div><label class="font-semibold text-slate-700 block mb-1">Raza/Color *</label><input type="text" id="reportPetBreed" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div><label class="font-semibold text-slate-700 block mb-1">Sexo</label><select id="reportDetailSexo" class="w-full px-2 py-2 rounded-xl border border-slate-200 bg-white"><option value="Macho">Macho</option><option value="Hembra">Hembra</option></select></div>
+              <div><label class="font-semibold text-slate-700 block mb-1">Edad</label><input type="text" id="reportDetailEdad" placeholder="2 años" class="w-full px-2 py-2 rounded-xl border border-slate-200"></div>
+              <div><label class="font-semibold text-slate-700 block mb-1">Tamaño</label><select id="reportDetailTamano" class="w-full px-2 py-2 rounded-xl border border-slate-200 bg-white"><option value="Chico">Chico</option><option value="Mediano" selected>Mediano</option><option value="Grande">Grande</option></select></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div><label class="font-semibold text-slate-700 block mb-1">Collar</label><input type="text" id="reportDetailCollar" placeholder="Sin collar" class="w-full px-2 py-2 rounded-xl border border-slate-200"></div>
+              <div><label class="font-semibold text-slate-700 block mb-1">Castrado</label><select id="reportDetailCastrado" class="w-full px-2 py-2 rounded-xl border border-slate-200 bg-white"><option value="Sí">Sí</option><option value="No">No</option></select></div>
+              <div><label class="font-semibold text-slate-700 block mb-1">Chip</label><select id="reportDetailChip" class="w-full px-2 py-2 rounded-xl border border-slate-200 bg-white"><option value="No">No</option><option value="Sí">Sí</option></select></div>
+            </div>
+            <div><label class="font-semibold text-slate-700 block mb-1">Recompensa (opcional)</label><input type="text" id="reportPetReward" placeholder="Ej. $30.000" class="w-full px-3.5 py-2 rounded-xl border border-slate-200"></div>
+            <div><label class="font-semibold text-slate-700 block mb-1">Descripción *</label><textarea id="reportPetDesc" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200"></textarea></div>
+            <div><label class="font-semibold text-slate-700 block mb-1">Teléfono *</label><input type="tel" id="reportPetPhone" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200"></div>
+            <button type="submit" class="w-full py-3.5 bg-brand-500 text-white font-heading font-bold text-xs rounded-xl shadow-lg">🚀 Publicar Alerta Inmediata</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 4. MODAL CARRITO -->
+      <div id="cartModal" class="modal-container hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-heading font-bold text-lg text-slate-900">Carrito Local</h3>
+            <div class="flex items-center gap-2">
+              <button id="clearCartBtn" onclick="clearCart()" class="text-[11px] text-red-500 hover:underline">Vaciar</button>
+              <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+          </div>
+          <div id="freeShippingBarWrapper" class="hidden space-y-1">
+            <div class="flex justify-between text-[11px] font-semibold text-slate-600"><span id="freeShippingText"></span><span id="freeShippingPercent">0%</span></div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div id="freeShippingProgress" class="h-full bg-emerald-500 transition-all" style="width:0%"></div></div>
+          </div>
+          <div id="cartItemsContainer" class="space-y-2 max-h-60 overflow-y-auto"></div>
+          <div id="cartCouponBox" class="hidden flex gap-2">
+            <input type="text" id="cartCouponInput" placeholder="Cupón: PATITAS10" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs">
+            <button type="button" onclick="applyCartCoupon()" class="px-3 py-2 bg-slate-900 text-white text-xs font-bold rounded-xl">Aplicar</button>
+          </div>
+          <div id="cartSummaryBox" class="hidden pt-3 border-t border-slate-100 space-y-1 text-xs">
+            <div class="flex justify-between text-slate-500"><span>Subtotal:</span><span id="cartSubtotalLabel">$0</span></div>
+            <div id="cartDiscountRow" class="hidden flex justify-between text-emerald-600 font-semibold"><span>Descuento (10%):</span><span id="cartDiscountLabel">-$0</span></div>
+            <div class="flex justify-between text-slate-500"><span>Envío:</span><span id="cartShippingLabel">$0</span></div>
+            <div class="flex justify-between items-center pt-1 font-heading font-extrabold text-base text-slate-900"><span>Total:</span><span id="cartTotalLabel">$0</span></div>
+          </div>
+          <button id="cartCheckoutBtn" onclick="startCheckout()" class="w-full py-3.5 bg-brand-500 text-white font-heading font-bold text-xs rounded-xl">Iniciar Compra Segura</button>
+        </div>
+      </div>
+
+      <!-- 5. MODAL CHECKOUT -->
+      <div id="checkoutModal" class="modal-container hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between"><h3 class="font-heading font-bold text-lg text-slate-900">Finalizar Compra</h3><button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
+          <form id="checkoutForm" onsubmit="processCheckoutOrder(event)" class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="chkCustomerName" required placeholder="Nombre completo" class="px-3 py-2 rounded-xl border border-slate-200">
+              <input type="tel" id="chkCustomerPhone" required placeholder="WhatsApp" class="px-3 py-2 rounded-xl border border-slate-200">
+            </div>
+            <select id="chkDeliveryMethod" onchange="updateCheckoutDynamicFields()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <option value="delivery">Envío Moto en Río Cuarto</option>
+              <option value="pickup">Retiro en Local Adherido</option>
+            </select>
+            <div id="chkAddressWrapper" class="grid grid-cols-3 gap-2">
+              <input type="text" id="chkAddress" required value="San Martín 420" class="col-span-2 px-3 py-2 rounded-xl border border-slate-200">
+              <select id="chkBarrio" class="px-2 py-2 rounded-xl border border-slate-200 bg-white"><option value="Centro">Centro</option><option value="Banda Norte">Banda Norte</option><option value="Alberdi">Alberdi</option></select>
+            </div>
+            <select id="chkPaymentMethod" onchange="updateCheckoutDynamicFields()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <option value="mercadopago">Mercado Pago / Transferencia</option>
+              <option value="card">Tarjeta de Crédito / Débito</option>
+              <option value="cash">Efectivo contra entrega</option>
+            </select>
+            <div id="chkPaymentDetailsBox" class="p-3 rounded-2xl bg-blue-50 border border-blue-100 text-blue-900 space-y-2"></div>
+            <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+              <span id="chkSummaryNote" class="text-[11px] text-slate-500"></span>
+              <span id="chkFinalTotal" class="font-heading font-extrabold text-lg text-brand-600">$0</span>
+            </div>
+            <button type="submit" class="w-full py-3.5 bg-brand-500 text-white font-heading font-bold text-xs rounded-xl">Confirmar y Pagar</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 6. MODAL ÉXITO PEDIDO -->
+      <div id="orderSuccessModal" class="modal-container hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+          <h3 class="font-heading font-extrabold text-xl text-slate-900">¡Pedido Confirmado!</h3>
+          <div class="p-3 bg-slate-100 rounded-xl font-mono font-bold text-slate-800 text-sm"><span id="orderIdSpan">MP-2026-8812</span></div>
+          <div id="orderReceiptDetails" class="text-left text-xs text-slate-600 space-y-1 bg-slate-50 p-3 rounded-2xl"></div>
+          <button onclick="closeOrderSuccessModal()" class="w-full py-3 bg-slate-900 text-white font-heading font-bold text-xs rounded-xl">Volver a la Tienda</button>
+        </div>
+      </div>
+
+      <!-- 7. MODAL RESERVA TURNOS -->
+      <div id="serviceBookingModal" class="modal-container hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between"><h3 class="font-heading font-bold text-base text-slate-900">Reservar Turno</h3><button onclick="closeBookingModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
+          <div class="p-3 rounded-2xl bg-brand-50 border border-brand-100"><h4 id="bookingModalServiceTitle" class="font-heading font-bold text-xs text-slate-900">Servicio</h4><span id="bookingModalProvider" class="text-[11px] text-slate-500 block">Proveedor</span><span id="bookingModalPrice" class="font-bold text-brand-600 text-xs block mt-1">$0</span></div>
+          <form id="serviceBookingForm" class="space-y-3 text-xs"><div id="bookingTimesSlots" class="grid grid-cols-3 gap-1.5"></div><button type="submit" class="w-full py-3 bg-brand-500 text-white font-heading font-bold text-xs rounded-xl">Confirmar Reserva</button></form>
+        </div>
+      </div>
+
+      <!-- 8. MODAL POSTULACIÓN ADOPCIÓN -->
+      <div id="adoptionFormModal" class="modal-container hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between"><h3 class="font-heading font-bold text-base text-slate-900">Postulación por <span id="adoptionModalPetName">Mascota</span></h3><button onclick="closeAdoptionFormModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
+          <form id="adoptionApplicationForm" class="space-y-3 text-xs"><input type="tel" required placeholder="Teléfono WhatsApp" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200"><button type="submit" class="w-full py-3 bg-brand-500 text-white font-heading font-bold text-xs rounded-xl">Enviar Postulación</button></form>
+        </div>
+      </div>
+
+      <!-- 9. MODAL NOTIFICACIONES -->
+      <div id="notificationsModal" class="modal-container hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between"><h3 class="font-heading font-bold text-base text-slate-900">Alertas Comunitarias</h3><button onclick="closeNotificationsModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200"><span class="font-bold text-amber-900 block">🚨 Posible avistamiento de Milo</span><p class="text-slate-600 mt-0.5">Reportado cerca de Plaza Roca hace 20 min.</p></div>
+            <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200"><span class="font-bold text-emerald-900 block">🐾 Luna fue rescatada en tránsito</span><p class="text-slate-600 mt-0.5">Retenida temporalmente en Banda Norte.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. TOAST FLOTANTE -->
+      <div id="toastNotification" class="hidden fixed top-5 inset-x-0 z-50 flex justify-center pointer-events-none px-4 transition-all duration-300 transform translate-y-10 opacity-0">
+        <div class="pointer-events-auto bg-slate-900/95 backdrop-blur text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700 max-w-sm text-xs font-medium">
+          <i id="toastIcon" class="fa-solid fa-circle-info text-brand-400 text-lg"></i>
+          <span id="toastMessage">Notificación</span>
+        </div>
+      </div>
+
+      <script>
+        /* ========================================================
+           MR. PATITAS - SINGLE PAGE APPLICATION (SPA) EMBEBIDA
+           ======================================================== */
+        const AppState = {
+          currentUser: null,
+          userRole: 'vecino',
+          activeView: 'welcome',
+          selectedZone: 'Todas',
+          selectedCategory: 'all',
+          currentPetDetailId: null,
+          cart: [],
+          favorites: ['milo', 'luna'],
+          pendingProtectedAction: null,
+          mapInstance: null,
+          mapMarkers: [],
+          usersDb: [
+            {
+              email: 'vecino@mrpatitas.com',
+              password: 'password123',
+              name: 'Lucila Tallone',
+              phone: '+54 9 358 432-8891',
+              barrio: 'Centro',
+              role: 'vecino',
+              accountRole: 'vecino',
+              status: 'approved',
+              disabled: false,
+              avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+              activeReports: 1,
+              rescuedCount: 2
+            },
+            {
+              email: 'proveedor@mrpatitas.com',
+              password: 'password123',
+              name: 'PetShop Banda Norte',
+              businessName: 'PetShop Banda Norte SRL',
+              cuit: '30-71234567-9',
+              address: 'Marcelo T. de Alvear 620',
+              phone: '+54 9 358 411-2233',
+              barrio: 'Banda Norte',
+              role: 'proveedor',
+              accountRole: 'proveedor',
+              status: 'approved',
+              disabled: false,
+              avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
+              activeReports: 0,
+              rescuedCount: 0
+            },
+            {
+              email: 'veterinaria@mrpatitas.com',
+              password: 'password123',
+              name: 'Dr. Carlos Giordano',
+              businessName: 'Clínica Veterinaria Río Pet',
+              matricula: 'MP-4582 Córdoba',
+              cuit: '20-33445566-7',
+              address: 'San Martín 450, Centro',
+              phone: '+54 9 358 514-9922',
+              barrio: 'Macrocentro',
+              role: 'veterinario',
+              accountRole: 'veterinario',
+              status: 'approved',
+              disabled: false,
+              avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+              activeReports: 3,
+              rescuedCount: 48
+            }
+          ],
+          pets: [
+            {
+              id: 'milo',
+              name: 'Milo',
+              type: 'lost',
+              species: 'gato',
+              badge: 'Perdido',
+              breed: 'Atigrado gris · Sin collar',
+              zone: 'Centro',
+              fullLocation: 'Centro, Río Cuarto',
+              distance: '1,2 km',
+              timeAgo: 'Hace 4 horas',
+              publishedAt: 'Publicado hace 4 horas',
+              images: ['https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80'],
+              description: 'Se perdió en la zona del Centro. Si lo viste o tenés información, contactá a su dueño. ¡Ayudemos a que vuelva a casa!',
+              details: { edad: '2 años', sexo: 'Macho', tamano: 'Mediano', collar: 'Sin collar', castrado: 'Sí', chip: 'No' },
+              contactName: 'Lucía Tallone',
+              contactPhone: '+54 9 358 432-8891',
+              lat: -33.1255,
+              lng: -64.3490,
+              reward: '$50.000',
+              ownerEmail: 'lucia.tallone@ejemplo.com'
+            },
+            {
+              id: 'luna',
+              name: 'Luna',
+              type: 'lost',
+              species: 'perro',
+              badge: 'Perdida',
+              breed: 'Collar rojo · Mediana',
+              zone: 'Banda Norte',
+              fullLocation: 'Banda Norte · 800 m',
+              distance: '800 m',
+              timeAgo: 'Hace 2 horas',
+              publishedAt: 'Publicado hace 2 horas',
+              images: ['https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80'],
+              description: 'Golden retriever dócil y amigable. Asustadiza con ruidos fuertes de motos. Llevaba collar rojo con tachitas reflectivas.',
+              details: { edad: '3 años', sexo: 'Hembra', tamano: 'Mediano/Grande', collar: 'Collar rojo reflectivo', castrado: 'Sí', chip: 'Sí' },
+              contactName: 'Carlos Giordano',
+              contactPhone: '+54 9 358 514-9922',
+              lat: -33.1090,
+              lng: -64.3450,
+              reward: null,
+              ownerEmail: 'carlos.giordano@ejemplo.com'
+            },
+            {
+              id: 'simon',
+              name: 'Simón',
+              type: 'lost',
+              species: 'perro',
+              badge: 'Perdido',
+              breed: 'Beagle tricolor · Orejas largas',
+              zone: 'Alberdi',
+              fullLocation: 'Alberdi, Río Cuarto',
+              distance: '2,4 km',
+              timeAgo: 'Hace 5 horas',
+              publishedAt: 'Publicado hace 5 horas',
+              images: ['https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=800&q=80'],
+              description: 'Se extravió cerca de la plaza del barrio Alberdi. Es muy curioso pero desconfiado con personas desconocidas.',
+              details: { edad: '4 años', sexo: 'Macho', tamano: 'Mediano', collar: 'Collar azul de tela', castrado: 'Sí', chip: 'No' },
+              contactName: 'Mariano Rossi',
+              contactPhone: '+54 9 358 677-1234',
+              lat: -33.1360,
+              lng: -64.3320,
+              reward: '$30.000',
+              ownerEmail: 'mariano.alberdi@ejemplo.com'
+            },
+            {
+              id: 'rocky',
+              name: 'Rocky',
+              type: 'found',
+              species: 'perro',
+              badge: 'Encontrado',
+              breed: 'Boxer leonado · Pechera verde',
+              zone: 'Macrocentro',
+              fullLocation: 'Macrocentro, Río Cuarto',
+              distance: '500 m',
+              timeAgo: 'Hace 1 hora',
+              publishedAt: 'Publicado hace 1 hora',
+              images: ['https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80'],
+              description: 'Encontrado desorientado frente a Veterinaria Río Pet en Av. España. Muy bien cuidado, limpio y sociable. Retenido en tránsito.',
+              details: { edad: 'Joven (aprox 2 años)', sexo: 'Macho', tamano: 'Grande', collar: 'Pechera verde sin chapita', castrado: 'Desconocido', chip: 'Verificando' },
+              contactName: 'Clínica Veterinaria Río Pet',
+              contactPhone: '+54 9 358 464-9000',
+              lat: -33.1280,
+              lng: -64.3540,
+              reward: null,
+              ownerEmail: 'riopet.rc@ejemplo.com'
+            },
+            {
+              id: 'nina',
+              name: 'Nina',
+              type: 'adoption',
+              species: 'perro',
+              badge: 'En Adopción',
+              breed: 'Mestiza dulce · Mediana',
+              zone: 'Banda Norte',
+              fullLocation: 'Banda Norte, Río Cuarto',
+              distance: '1,5 km',
+              timeAgo: 'Ayer',
+              publishedAt: 'Publicado ayer',
+              images: ['https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80'],
+              description: 'Rescatada hace 3 semanas, completamente rehabilitada y desparasitada. Muy cariñosa con niños y sociable con otros animales.',
+              details: { edad: '1 año y medio', sexo: 'Hembra', tamano: 'Mediano (12 kg)', collar: 'No', castrado: 'Sí', chip: 'No' },
+              contactName: 'Refugio Amigos Peludos Río Cuarto',
+              contactPhone: '+54 9 358 488-7711',
+              lat: -33.1040,
+              lng: -64.3390,
+              reward: null,
+              ownerEmail: 'refugio.rc@ejemplo.com'
+            },
+            {
+              id: 'olivia',
+              name: 'Olivia',
+              type: 'adoption',
+              species: 'gato',
+              badge: 'En Adopción',
+              breed: 'Gatita carey rescatada',
+              zone: 'Centro',
+              fullLocation: 'Centro, Río Cuarto',
+              distance: '600 m',
+              timeAgo: 'Hace 3 días',
+              publishedAt: 'Publicado hace 3 días',
+              images: ['https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=800&q=80'],
+              description: 'Ronroneadora profesional. Castrada, libre de VIF/ViLeF y con libreta sanitaria al día. Se entrega en adopción responsable.',
+              details: { edad: '8 meses', sexo: 'Hembra', tamano: 'Chico', collar: 'No', castrado: 'Sí', chip: 'No' },
+              contactName: 'Paula Rescates',
+              contactPhone: '+54 9 358 501-4433',
+              lat: -33.1230,
+              lng: -64.3460,
+              reward: null,
+              ownerEmail: 'paula.rescates@ejemplo.com'
+            }
+          ],
+          products: [
+            {
+              id: 'p1',
+              title: 'Alimento Balance Premium Perros 15kg',
+              price: 32500,
+              originalPrice: 38000,
+              category: 'Alimento',
+              vendor: 'Veterinaria Río Pet Centro',
+              rating: 4.9,
+              reviewsCount: 38,
+              stock: 12,
+              badge: 'Más Vendido',
+              image: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=600&q=80',
+              description: 'Nutrición balanceada con 26% de proteína de alta digestibilidad.'
+            },
+            {
+              id: 'p2',
+              title: 'Correa Retráctil Reflectiva 5m',
+              price: 14200,
+              originalPrice: 17500,
+              category: 'Accesorios',
+              vendor: 'PetShop Banda Norte',
+              rating: 4.8,
+              reviewsCount: 24,
+              stock: 8,
+              badge: 'Seguridad',
+              image: 'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=600&q=80',
+              description: 'Freno ergonómico con cinta reflectiva para paseos nocturnos seguros.'
+            },
+            {
+              id: 'p3',
+              title: 'Chapita QR Inteligente Mr. Patitas',
+              price: 4900,
+              originalPrice: 6500,
+              category: 'Identificación',
+              vendor: 'Mr. Patitas Oficial Río Cuarto',
+              rating: 5.0,
+              reviewsCount: 112,
+              stock: 45,
+              badge: 'Recomendado',
+              image: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=600&q=80',
+              description: 'Chapa grabada con código QR dinámico con ubicación GPS.'
+            },
+            {
+              id: 'p4',
+              title: 'Cama Ortopédica Antiestrés Lavable',
+              price: 28000,
+              originalPrice: 32000,
+              category: 'Confort',
+              vendor: 'Mundo Canino Alberdi',
+              rating: 4.7,
+              reviewsCount: 19,
+              stock: 5,
+              badge: 'Confort',
+              image: 'https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=600&q=80',
+              description: 'Relleno viscoelástico de alta densidad con base antideslizante.'
+            }
+          ],
+          services: [
+            {
+              id: 's1',
+              title: 'Guardia Veterinaria & Urgencias 24 Horas',
+              provider: 'Clínica Veterinaria Central Río Cuarto',
+              pricePerHour: 18000,
+              zone: 'Macrocentro (Av. Italia 450)',
+              rating: 4.9,
+              reviewsCount: 142,
+              badge: 'Guardia 24hs Activa',
+              icon: 'fa-solid fa-hospital',
+              features: ['Ecografía y Rayos X', 'Cirugía de urgencia', 'Internación supervisada'],
+              availableTimes: ['Inmediata', '14:00', '16:30', '19:00', '21:00']
+            },
+            {
+              id: 's2',
+              title: 'Paseos Caninos Recreativos & Socialización',
+              provider: 'Paseadores Urbanos Río Cuarto',
+              pricePerHour: 4500,
+              zone: 'Banda Norte / Costanera del Río',
+              rating: 4.8,
+              reviewsCount: 89,
+              badge: 'Paseador Certificado',
+              icon: 'fa-solid fa-person-walking-with-dog',
+              features: ['Grupos reducidos max 4 perros', 'GPS en vivo para dueños', 'Agua fresca'],
+              availableTimes: ['08:00 a 10:00', '10:30 a 12:30', '16:00 a 18:00']
+            }
+          ],
+          vetPoints: [
+            { name: 'Veterinaria Río Pet Centro', address: 'San Martín 450, Centro', lat: -33.1250, lng: -64.3480, phone: '0358-4649000', guardia24: true },
+            { name: 'Hospital Veterinario UNRC', address: 'Ruta 36 Km 601', lat: -33.1110, lng: -64.3000, phone: '0358-4676100', guardia24: true },
+            { name: 'Clínica Veterinaria Banda Norte', address: 'Marcelo T. de Alvear 780', lat: -33.1080, lng: -64.3420, phone: '0358-4621122', guardia24: false },
+            { name: 'Veterinaria El Ombú Alberdi', address: 'Av. Colombia 310', lat: -33.1370, lng: -64.3310, phone: '0358-4638844', guardia24: false }
+          ]
+        };
+
+        function isUserDisabledByEmail(email) {
+          if (!email) return false;
+          const user = AppState.usersDb.find(u => u.email.toLowerCase() === email.toLowerCase());
+          return Boolean(user && user.disabled);
+        }
+
+        window.openReportPetModal = function(defaultType = 'lost') {
+          requireAuth(() => {
+            const modal = document.getElementById('reportModal');
+            if (modal) {
+              modal.classList.remove('hidden');
+              modal.classList.add('flex');
+              const form = document.getElementById('reportForm');
+              if (form) form.reset();
+              const typeSelect = document.getElementById('reportPetType');
+              if (typeSelect) typeSelect.value = defaultType;
+            }
+          }, 'Para crear un reporte comunitario y proteger a las mascotas de Río Cuarto, por favor iniciá sesión.');
+        };
+
+        window.closeReportModal = function() {
+          const modal = document.getElementById('reportModal');
+          if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+        };
+
+        function initApp() {
+          setupEventListeners();
+          renderApp();
+          initMap();
+          navigateTo('welcome');
+        }
+
+        function saveToStorage() {
+          try {
+            localStorage.setItem('mrpatitas_demo_state', JSON.stringify({
+              pets: AppState.pets,
+              cart: AppState.cart,
+              favorites: AppState.favorites
+            }));
+          } catch (e) {}
+        }
+
+        window.navigateTo = function(viewName, params = {}) {
+          document.querySelectorAll('.spa-view').forEach(v => {
+            v.classList.remove('active');
+            v.style.display = 'none';
+          });
+
+          AppState.activeView = viewName;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          const topBar = document.getElementById('appTopBar');
+          const bottomNav = document.getElementById('appBottomNav');
+          const fabReport = document.getElementById('fabReportBtn');
+
+          if (viewName === 'welcome') {
+            if (topBar) topBar.classList.add('hidden');
+            if (bottomNav) bottomNav.classList.add('hidden');
+            if (fabReport) fabReport.classList.add('hidden');
+          } else {
+            if (topBar) topBar.classList.remove('hidden');
+            if (bottomNav) bottomNav.classList.remove('hidden');
+            if (fabReport) fabReport.classList.remove('hidden');
+          }
+
+          const targetView = document.getElementById(`view-${viewName}`);
+          if (targetView) {
+            targetView.classList.remove('hidden');
+            targetView.classList.add('active');
+            targetView.style.display = viewName === 'welcome' ? 'flex' : 'block';
+          }
+
+          updateNavIndicators(viewName);
+
+          if (viewName === 'home') renderPetCards();
+          else if (viewName === 'detail') {
+            if (params.id) AppState.currentPetDetailId = params.id;
+            renderPetDetail(AppState.currentPetDetailId || 'milo');
+          } else if (viewName === 'map') setTimeout(() => refreshMap(), 150);
+          else if (viewName === 'adoptions') renderAdoptions();
+          else if (viewName === 'marketplace') renderMarketplace();
+          else if (viewName === 'profile') renderProfile();
+          else if (viewName === 'favorites') renderFavorites();
+        };
+
+        function updateNavIndicators(viewName) {
+          ['home', 'map', 'adoptions', 'marketplace', 'profile'].forEach(item => {
+            const el = document.getElementById(`nav-btn-${item}`);
+            if (!el) return;
+            const isCurrent = item === viewName || (viewName === 'detail' && item === 'home');
+            el.classList.toggle('text-brand-500', isCurrent);
+            el.classList.toggle('font-semibold', isCurrent);
+            el.classList.toggle('text-slate-500', !isCurrent);
+          });
+
+          ['home', 'map', 'adoptions', 'marketplace', 'favorites'].forEach(item => {
+            const el = document.getElementById(`dnav-${item}`);
+            if (!el) return;
+            const isCurrent = item === viewName || (viewName === 'detail' && item === 'home');
+            el.className = isCurrent
+              ? 'px-3.5 py-2 rounded-xl text-xs font-heading font-bold text-brand-600 bg-brand-50 transition shadow-xs'
+              : 'px-3.5 py-2 rounded-xl text-xs font-heading font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition';
+          });
+        }
+
+        function requireAuth(actionCallback, reasonMsg) {
+          if (AppState.currentUser && AppState.currentUser.isLogged) {
+            actionCallback();
+          } else {
+            AppState.pendingProtectedAction = actionCallback;
+            openAuthModal('login', reasonMsg);
+          }
+        }
+
+        window.handleGeneralPublish = function(defaultType = 'lost') {
+          requireAuth(() => openReportPetModal(defaultType), 'Para publicar una mascota en la red de Río Cuarto, por favor iniciá sesión con tu cuenta.');
+        };
+
+        window.handlePublishMarketplace = function() {
+          requireAuth(() => {
+            const realRole = AppState.currentUser.accountRole || AppState.currentUser.role;
+            if (realRole === 'vecino') {
+              showToast('Para publicar en Marketplace necesitás cuenta de Proveedor o Veterinario.', 'error');
+              return;
+            }
+            showToast('Panel de publicación comercial habilitado para tu perfil.', 'success');
+          }, 'Para publicar en el Marketplace local, iniciá sesión con cuenta de Proveedor o Veterinario.');
+        };
+
+        window.openAuthModal = function(defaultTab = 'login', reasonMsg = null) {
+          const modal = document.getElementById('authModal');
+          const reasonEl = document.getElementById('authModalReason');
+          if (reasonEl) reasonEl.textContent = reasonMsg || 'Para publicar o contactar dueños, por favor ingresá con tu cuenta.';
+          switchAuthModalTab(defaultTab);
+          if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }
+        };
+
+        window.closeAuthModal = function() {
+          const modal = document.getElementById('authModal');
+          if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+        };
+
+        function switchAuthModalTab(tab) {
+          const tabLogin = document.getElementById('modalTabLogin');
+          const tabReg = document.getElementById('modalTabRegister');
+          const subLogin = document.getElementById('modalSubViewLogin');
+          const subReg = document.getElementById('modalSubViewRegister');
+          if (tab === 'login') {
+            if (tabLogin) tabLogin.className = 'flex-1 py-2 rounded-xl font-heading font-bold text-xs bg-white text-slate-900 shadow-xs transition';
+            if (tabReg) tabReg.className = 'flex-1 py-2 rounded-xl font-heading font-semibold text-xs text-slate-600 hover:text-slate-900 transition';
+            if (subLogin) subLogin.classList.remove('hidden');
+            if (subReg) subReg.classList.add('hidden');
+          } else {
+            if (tabReg) tabReg.className = 'flex-1 py-2 rounded-xl font-heading font-bold text-xs bg-white text-slate-900 shadow-xs transition';
+            if (tabLogin) tabLogin.className = 'flex-1 py-2 rounded-xl font-heading font-semibold text-xs text-slate-600 hover:text-slate-900 transition';
+            if (subReg) subReg.classList.remove('hidden');
+            if (subLogin) subLogin.classList.add('hidden');
+          }
+        }
+
+        window.fillDemoCredentials = function(role) {
+          const emailInput = document.getElementById('loginEmail');
+          const passInput = document.getElementById('loginPassword');
+          if (role === 'vecino') {
+            if (emailInput) emailInput.value = 'vecino@mrpatitas.com';
+            if (passInput) passInput.value = 'password123';
+          } else {
+            if (emailInput) emailInput.value = 'veterinaria@mrpatitas.com';
+            if (passInput) passInput.value = 'password123';
+          }
+          showToast('Credenciales completadas. Presioná "Iniciar Sesión".', 'info');
+        };
+
+        window.handleModalLogin = function(e) {
+          e.preventDefault();
+          const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+          const pass = document.getElementById('loginPassword').value.trim();
+          const user = AppState.usersDb.find(u => u.email.toLowerCase() === email && u.password === pass);
+          if (!user) {
+            showToast('Credenciales incorrectas. Usá los atajos demo.', 'error');
+            return;
+          }
+          AppState.currentUser = { ...user, isLogged: true };
+          AppState.userRole = user.role;
+          updateHeaderUserPill();
+          closeAuthModal();
+          showToast(`¡Bienvenido/a, ${user.name}!`, 'success');
+          if (AppState.pendingProtectedAction) {
+            const cb = AppState.pendingProtectedAction;
+            AppState.pendingProtectedAction = null;
+            cb();
+          } else {
+            navigateTo(AppState.activeView === 'welcome' ? 'home' : AppState.activeView);
+          }
+        };
+
+        window.handleModalRegister = function(e) {
+          e.preventDefault();
+          const name = document.getElementById('regName').value.trim();
+          const email = document.getElementById('regEmail').value.trim().toLowerCase();
+          const phone = document.getElementById('regPhone').value.trim();
+          const barrio = document.getElementById('regBarrio').value;
+          const password = document.getElementById('regPassword').value;
+          const newUser = {
+            name, email, phone, barrio, password,
+            role: 'vecino', accountRole: 'vecino', status: 'approved',
+            avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80'
+          };
+          AppState.usersDb.push(newUser);
+          AppState.currentUser = { ...newUser, isLogged: true };
+          updateHeaderUserPill();
+          closeAuthModal();
+          showToast(`¡Cuenta creada! Bienvenido/a, ${name}.`, 'success');
+          navigateTo('home');
+        };
+
+        window.logout = function() {
+          AppState.currentUser = null;
+          updateHeaderUserPill();
+          showToast('Has cerrado sesión.', 'info');
+          navigateTo('welcome');
+        };
+
+        function updateHeaderUserPill() {
+          const pill = document.getElementById('headerUserPill');
+          if (!pill) return;
+          if (AppState.currentUser && AppState.currentUser.isLogged) {
+            pill.innerHTML = `
+              <div onclick="navigateTo('profile')" class="flex items-center gap-2 cursor-pointer bg-slate-100 hover:bg-slate-200 py-1.5 px-3 rounded-full transition text-xs font-medium text-slate-800">
+                <img src="${AppState.currentUser.avatar}" class="w-6 h-6 rounded-full object-cover border border-brand-500">
+                <span class="hidden sm:inline font-heading font-semibold">${AppState.currentUser.name.split(' ')[0]}</span>
+              </div>`;
+          } else {
+            pill.innerHTML = `
+              <button onclick="openAuthModal('login')" class="flex items-center gap-1.5 bg-brand-50 hover:bg-brand-100 text-brand-600 border border-brand-200 py-1.5 px-3.5 rounded-full transition text-xs font-heading font-bold shadow-xs">
+                <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i><span>Ingresar</span>
+              </button>`;
+          }
+        }
+
+        window.setCategoryFilter = function(category) {
+          AppState.selectedCategory = category;
+          ['all', 'lost', 'found', 'adoption'].forEach(cat => {
+            const el = document.getElementById(`cat-pill-${cat}`);
+            if (!el) return;
+            if (cat === category) {
+              el.className = cat === 'lost'
+                ? 'cat-pill pill-lost-alert active px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-red-600 text-white shadow-xs transition'
+                : (cat === 'found'
+                  ? 'cat-pill px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-emerald-700 text-white shadow-xs transition'
+                  : (cat === 'adoption'
+                    ? 'cat-pill px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-purple-700 text-white shadow-xs transition'
+                    : 'cat-pill px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-slate-900 text-white shadow-xs transition'));
+            } else {
+              el.className = cat === 'lost'
+                ? 'cat-pill pill-lost-alert px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-700 border border-slate-200 hover:border-red-400 transition'
+                : 'cat-pill px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white text-slate-700 border border-slate-200 hover:border-brand-300 transition';
+            }
+          });
+          renderPetCards();
+        };
+
+        window.handleZoneChange = function(zone) {
+          AppState.selectedZone = zone;
+          renderPetCards();
+          showToast(`Filtrando publicaciones de: ${zone}`, 'info');
+        };
+
+        window.clearSearchInput = function() {
+          const input = document.getElementById('homeSearchInput');
+          const clearBtn = document.getElementById('searchClearBtn');
+          if (input) input.value = '';
+          if (clearBtn) clearBtn.classList.add('hidden');
+          renderPetCards();
+        };
+
+        window.resetHomeFilters = function() {
+          AppState.selectedZone = 'Todas';
+          AppState.selectedCategory = 'all';
+          clearSearchInput();
+          const zoneSelect = document.getElementById('zoneSelectDropdown');
+          if (zoneSelect) zoneSelect.value = 'Todas';
+          setCategoryFilter('all');
+        };
+
+        function renderPetCards() {
+          const container = document.getElementById('petListContainer');
+          if (!container) return;
+
+          let filtered = AppState.pets.filter(p => !isUserDisabledByEmail(p.ownerEmail));
+          if (AppState.selectedCategory !== 'all') {
+            filtered = filtered.filter(p => p.type === AppState.selectedCategory);
+          }
+          if (AppState.selectedZone !== 'Todas') {
+            filtered = filtered.filter(p => p.zone.toLowerCase().includes(AppState.selectedZone.toLowerCase()));
+          }
+
+          const searchInput = document.getElementById('homeSearchInput');
+          const clearBtn = document.getElementById('searchClearBtn');
+          if (searchInput && searchInput.value.trim() !== '') {
+            const q = searchInput.value.toLowerCase().trim();
+            if (clearBtn) clearBtn.classList.remove('hidden');
+            filtered = filtered.filter(p =>
+              p.name.toLowerCase().includes(q) ||
+              p.breed.toLowerCase().includes(q) ||
+              p.description.toLowerCase().includes(q) ||
+              p.zone.toLowerCase().includes(q)
+            );
+          } else if (clearBtn) {
+            clearBtn.classList.add('hidden');
+          }
+
+          const counterEl = document.getElementById('petCountLabel');
+          if (counterEl) counterEl.textContent = `Mostrando ${filtered.length} mascota${filtered.length === 1 ? '' : 's'} en Río Cuarto`;
+
+          if (filtered.length === 0) {
+            container.innerHTML = `
+              <div class="col-span-full py-16 text-center bg-white rounded-3xl border border-dashed border-slate-200 p-8">
+                <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center text-3xl mb-3">🐾</div>
+                <h4 class="font-heading font-bold text-slate-800 text-base">No hay reportes con estos criterios</h4>
+                <button onclick="resetHomeFilters()" class="mt-4 px-5 py-2 bg-brand-50 hover:bg-brand-100 text-brand-600 text-xs font-heading font-bold rounded-full transition">Reestablecer Filtros</button>
+              </div>`;
+            return;
+          }
+
+          container.innerHTML = filtered.map(pet => {
+            const isFav = AppState.favorites.includes(pet.id);
+            const badgeClass = pet.type === 'lost' ? 'badge-lost' : (pet.type === 'found' ? 'badge-found' : 'badge-adopt');
+            return `
+              <article onclick="openPetDetail('${pet.id}')" class="group bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-lg hover:border-brand-300 transition-all overflow-hidden flex flex-col cursor-pointer transform hover:-translate-y-1">
+                <div class="relative w-full h-52 bg-slate-100 overflow-hidden">
+                  <img src="${pet.images[0]}" alt="${pet.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <div class="absolute top-3 left-3">
+                    <span class="px-3 py-1 rounded-full text-xs font-heading font-bold shadow-xs ${badgeClass}">
+                      ${pet.type === 'lost' ? '🚨 ' : (pet.type === 'found' ? '🐾 ' : '💛 ')} ${pet.badge}
+                    </span>
+                  </div>
+                  <button onclick="event.stopPropagation(); toggleFavorite('${pet.id}')" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-slate-600 hover:text-brand-500 shadow-md flex items-center justify-center transition">
+                    <i class="${isFav ? 'fa-solid fa-heart text-brand-500' : 'fa-regular fa-heart'} text-sm"></i>
+                  </button>
+                  <div class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-sm text-white px-3 py-1 rounded-xl text-xs flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-location-dot text-brand-400"></i> ${pet.zone} · ${pet.distance}
+                  </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <h3 class="font-heading font-bold text-slate-900 text-lg group-hover:text-brand-500 transition-colors">${pet.name}</h3>
+                      <span class="text-xs text-slate-400 font-medium">${pet.timeAgo}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 font-semibold mt-1 line-clamp-1">${pet.breed}</p>
+                    <p class="text-xs text-slate-500 mt-2 line-clamp-2 leading-relaxed">${pet.description}</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs text-brand-600 font-heading font-bold flex items-center gap-1">Ver ficha completa <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+                    <span class="text-[11px] text-slate-400">Río Cuarto</span>
+                  </div>
+                </div>
+              </article>`;
+          }).join('');
+        }
+
+        window.openPetDetail = function(petId) {
+          AppState.currentPetDetailId = petId;
+          navigateTo('detail', { id: petId });
+        };
+
+        function renderPetDetail(petId) {
+          const container = document.getElementById('petDetailContainer');
+          if (!container) return;
+          const pet = AppState.pets.find(p => p.id === petId) || AppState.pets[0];
+          const isFav = AppState.favorites.includes(pet.id);
+          const badgeClass = pet.type === 'lost' ? 'bg-red-600 text-white' : (pet.type === 'found' ? 'bg-emerald-600 text-white' : 'bg-purple-600 text-white');
+
+          container.innerHTML = `
+            <div class="flex items-center justify-between mb-4">
+              <button onclick="navigateTo('home')" class="px-4 py-2 bg-white hover:bg-slate-100 text-slate-700 text-xs font-heading font-semibold rounded-full border border-slate-200 shadow-xs flex items-center gap-2 transition">
+                <i class="fa-solid fa-arrow-left"></i> Volver al listado
+              </button>
+              <button onclick="toggleFavorite('${pet.id}'); renderPetDetail('${pet.id}')" class="w-10 h-10 rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-xs flex items-center justify-center transition">
+                <i class="${isFav ? 'fa-solid fa-heart text-brand-500' : 'fa-regular fa-heart'} text-sm"></i>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div class="lg:col-span-6 space-y-4">
+                <div class="relative w-full h-80 sm:h-96 rounded-3xl overflow-hidden shadow-md bg-slate-900 border border-slate-200">
+                  <img src="${pet.images[0]}" alt="${pet.name}" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <div class="lg:col-span-6 space-y-6">
+                <div>
+                  <div class="inline-block px-4 py-1.5 rounded-full text-xs font-heading font-bold uppercase tracking-wider shadow-xs ${badgeClass} mb-3">${pet.badge} en ${pet.zone}, Río Cuarto</div>
+                  <div class="flex items-baseline justify-between flex-wrap gap-2">
+                    <h1 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">${pet.name}</h1>
+                    ${pet.reward ? `<span class="bg-amber-100 text-amber-900 border border-amber-300 px-3.5 py-1 rounded-xl text-xs font-heading font-bold">Recompensa: ${pet.reward}</span>` : ''}
+                  </div>
+                  <p class="text-xs text-slate-400 font-medium mt-1"><i class="fa-regular fa-clock"></i> ${pet.publishedAt}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
+                  <h4 class="font-heading font-bold text-slate-800 text-sm mb-1">${pet.breed}</h4>
+                  <p class="text-slate-600 text-sm leading-relaxed">${pet.description}</p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div class="p-3.5 rounded-2xl bg-white border border-slate-200/90"><span class="text-[11px] text-slate-400 uppercase block font-semibold">Especie / Sexo</span><span class="font-heading font-semibold text-slate-800 text-sm capitalize">${pet.species} · ${pet.details.sexo}</span></div>
+                  <div class="p-3.5 rounded-2xl bg-white border border-slate-200/90"><span class="text-[11px] text-slate-400 uppercase block font-semibold">Edad</span><span class="font-heading font-semibold text-slate-800 text-sm">${pet.details.edad}</span></div>
+                  <div class="p-3.5 rounded-2xl bg-white border border-slate-200/90"><span class="text-[11px] text-slate-400 uppercase block font-semibold">Collar</span><span class="font-heading font-semibold text-slate-800 text-sm">${pet.details.collar}</span></div>
+                </div>
+                <button onclick="handleContactOwner('${pet.id}')" class="w-full py-4 px-6 bg-brand-500 hover:bg-brand-600 text-white font-heading font-bold text-base rounded-2xl shadow-xl shadow-brand-500/30 transition-all flex items-center justify-center gap-3">
+                  <i class="fa-brands fa-whatsapp text-2xl"></i><span>Contactar al dueño (WhatsApp)</span>
+                </button>
+              </div>
+            </div>`;
+        }
+
+        window.handleContactOwner = function(petId) {
+          const pet = AppState.pets.find(p => p.id === petId);
+          if (!pet) return;
+          requireAuth(() => openContactModal(pet), `Para contactar por WhatsApp al dueño de ${pet.name}, por favor iniciá sesión.`);
+        };
+
+        window.openContactModal = function(pet) {
+          const modal = document.getElementById('contactModal');
+          document.getElementById('contactModalPetName').textContent = pet.name;
+          document.getElementById('contactModalPhone').textContent = pet.contactPhone;
+          const defaultMsg = encodeURIComponent(`Hola ${pet.contactName}, vi tu publicación en Mr. Patitas sobre ${pet.name}.`);
+          const cleanPhone = pet.contactPhone.replace(/[^0-9]/g, '');
+          document.getElementById('contactModalWhatsappBtn').href = `https://wa.me/${cleanPhone}?text=${defaultMsg}`;
+          document.getElementById('contactModalMessage').textContent = decodeURIComponent(defaultMsg);
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        };
+
+        window.closeContactModal = function() {
+          const modal = document.getElementById('contactModal');
+          if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        };
+
+        window.handleReportSubmit = function(e) {
+          e.preventDefault();
+          const name = document.getElementById('reportPetName').value.trim();
+          const type = document.getElementById('reportPetType').value;
+          const species = document.getElementById('reportPetSpecies').value;
+          const breed = document.getElementById('reportPetBreed').value.trim() || 'Mestizo';
+          const zone = document.getElementById('reportPetZone').value;
+          const description = document.getElementById('reportPetDesc').value.trim();
+          const phone = document.getElementById('reportPetPhone').value.trim();
+          const rewardInput = document.getElementById('reportPetReward').value.trim();
+
+          const newPet = {
+            id: 'report_' + Date.now(),
+            name, type, species,
+            badge: type === 'lost' ? 'Perdido' : (type === 'found' ? 'Encontrado' : 'En Adopción'),
+            breed, zone, fullLocation: `${zone}, Río Cuarto`, distance: 'Cerca de vos',
+            timeAgo: 'Recién', publishedAt: 'Publicado hace unos momentos',
+            images: [species === 'gato' ? 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80' : 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80'],
+            description,
+            details: {
+              edad: document.getElementById('reportDetailEdad').value || 'No especificada',
+              sexo: document.getElementById('reportDetailSexo').value,
+              tamano: document.getElementById('reportDetailTamano').value,
+              collar: document.getElementById('reportDetailCollar').value || 'Sin collar',
+              castrado: document.getElementById('reportDetailCastrado').value,
+              chip: document.getElementById('reportDetailChip').value
+            },
+            contactName: AppState.currentUser ? AppState.currentUser.name : 'Vecino de Río Cuarto',
+            contactPhone: phone,
+            lat: -33.1232, lng: -64.3493,
+            reward: rewardInput || null,
+            ownerEmail: AppState.currentUser ? AppState.currentUser.email : ''
+          };
+
+          AppState.pets.unshift(newPet);
+          closeReportModal();
+          showToast('¡Reporte publicado con éxito!', 'success');
+          openPetDetail(newPet.id);
+        };
+
+        function initMap() {
+          const mapEl = document.getElementById('leafletMapContainer');
+          if (!mapEl || AppState.mapInstance || !window.L) return;
+          AppState.mapInstance = L.map('leafletMapContainer').setView([-33.1232, -64.3493], 14);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap | Mr. Patitas'
+          }).addTo(AppState.mapInstance);
+          refreshMapMarkers('all');
+        }
+
+        window.refreshMap = function() {
+          if (AppState.mapInstance) AppState.mapInstance.invalidateSize();
+          else initMap();
+        };
+
+        window.refreshMapMarkers = function(filterType = 'all') {
+          if (!AppState.mapInstance) return;
+          AppState.mapMarkers.forEach(m => AppState.mapInstance.removeLayer(m));
+          AppState.mapMarkers = [];
+
+          ['all', 'lost', 'found', 'vets'].forEach(b => {
+            const el = document.getElementById(`map-btn-${b}`);
+            if (!el) return;
+            el.className = b === filterType
+              ? 'px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold whitespace-nowrap shadow-xs'
+              : 'px-4 py-2 rounded-full bg-white text-slate-700 border border-slate-200 text-xs font-semibold whitespace-nowrap hover:bg-slate-50';
+          });
+
+          AppState.pets.forEach(pet => {
+            if (filterType === 'lost' && pet.type !== 'lost') return;
+            if (filterType === 'found' && pet.type !== 'found') return;
+            if (filterType === 'vets') return;
+            const color = pet.type === 'lost' ? '#DC2626' : (pet.type === 'found' ? '#10B981' : '#8B5CF6');
+            const customIcon = L.divIcon({
+              className: 'custom-map-pin',
+              html: `<div style="background-color:${color};color:white;width:36px;height:36px;border-radius:9999px;display:flex;align-items:center;justify-content:center;border:3px solid white;"><i class="fa-solid fa-paw text-sm"></i></div>`,
+              iconSize: [36, 36], iconAnchor: [18, 18]
+            });
+            const marker = L.marker([pet.lat, pet.lng], { icon: customIcon }).addTo(AppState.mapInstance);
+            marker.bindPopup(`<div style="padding:10px;width:200px;"><strong>${pet.name}</strong> (${pet.badge})<br><small>${pet.zone}</small><br><button onclick="openPetDetail('${pet.id}')" style="margin-top:6px;width:100%;padding:5px;background:#FF6B35;color:white;border-radius:6px;font-size:11px;font-weight:bold;">Ver ficha</button></div>`);
+            AppState.mapMarkers.push(marker);
+          });
+
+          if (filterType === 'all' || filterType === 'vets') {
+            AppState.vetPoints.forEach(vet => {
+              const vetIcon = L.divIcon({
+                className: 'custom-map-vet',
+                html: `<div style="background-color:#2563eb;color:white;width:32px;height:32px;border-radius:9999px;display:flex;align-items:center;justify-content:center;border:2px solid white;"><i class="fa-solid fa-hospital text-xs"></i></div>`,
+                iconSize: [32, 32], iconAnchor: [16, 16]
+              });
+              const marker = L.marker([vet.lat, vet.lng], { icon: vetIcon }).addTo(AppState.mapInstance);
+              marker.bindPopup(`<div style="padding:10px;width:200px;"><strong>${vet.name}</strong><br><small>${vet.address}</small></div>`);
+              AppState.mapMarkers.push(marker);
+            });
+          }
+        };
+
+        window.centerMapOnUser = function() {
+          if (AppState.mapInstance) AppState.mapInstance.flyTo([-33.1232, -64.3493], 15);
+        };
+
+        function renderAdoptions() {
+          const container = document.getElementById('adoptionsListContainer');
+          if (!container) return;
+          const adoptions = AppState.pets.filter(p => p.type === 'adoption');
+          container.innerHTML = adoptions.map(pet => `
+            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col">
+              <div class="relative h-56 bg-slate-100"><img src="${pet.images[0]}" class="w-full h-full object-cover"></div>
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-heading font-bold text-xl text-slate-900">${pet.name}</h3>
+                  <p class="text-xs text-slate-600 font-semibold mt-1">${pet.breed}</p>
+                  <p class="text-xs text-slate-500 mt-2">${pet.description}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex gap-2">
+                  <button onclick="openPetDetail('${pet.id}')" class="flex-1 py-2 bg-slate-100 text-slate-800 text-xs font-bold rounded-xl">Ver Historia</button>
+                  <button onclick="handleApplyAdoption('${pet.id}')" class="flex-1 py-2 bg-brand-500 text-white text-xs font-bold rounded-xl">Postularse</button>
+                </div>
+              </div>
+            </div>`).join('');
+        }
+
+        window.handleApplyAdoption = function(petId) {
+          const pet = AppState.pets.find(p => p.id === petId);
+          requireAuth(() => {
+            document.getElementById('adoptionModalPetName').textContent = pet ? pet.name : 'Mascota';
+            const modal = document.getElementById('adoptionFormModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }, 'Iniciá sesión para postularte a una adopción responsable.');
+        };
+
+        window.closeAdoptionFormModal = function() {
+          const modal = document.getElementById('adoptionFormModal');
+          if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        };
+
+        window.submitAdoptionApplication = function(e) {
+          e.preventDefault();
+          closeAdoptionFormModal();
+          showToast('¡Postulación enviada al rescatista!', 'success');
+        };
+
+        function renderMarketplace() {
+          renderProducts();
+          renderServices();
+          updateCartBadge();
+        }
+
+        window.switchMarketplaceTab = function(tab) {
+          const tabProd = document.getElementById('marketTabProducts');
+          const tabServ = document.getElementById('marketTabServices');
+          const viewProd = document.getElementById('marketViewProducts');
+          const viewServ = document.getElementById('marketViewServices');
+          if (tab === 'products') {
+            tabProd.className = 'px-4 py-2 rounded-xl font-heading font-bold text-xs bg-brand-500 text-white shadow-xs transition flex items-center gap-2';
+            tabServ.className = 'px-4 py-2 rounded-xl font-heading font-semibold text-xs text-slate-600 hover:text-slate-900 transition flex items-center gap-2';
+            viewProd.classList.remove('hidden');
+            viewServ.classList.add('hidden');
+          } else {
+            tabServ.className = 'px-4 py-2 rounded-xl font-heading font-bold text-xs bg-brand-500 text-white shadow-xs transition flex items-center gap-2';
+            tabProd.className = 'px-4 py-2 rounded-xl font-heading font-semibold text-xs text-slate-600 hover:text-slate-900 transition flex items-center gap-2';
+            viewServ.classList.remove('hidden');
+            viewProd.classList.add('hidden');
+          }
+        };
+
+        function renderProducts() {
+          const container = document.getElementById('marketplaceProductsContainer');
+          if (!container) return;
+          container.innerHTML = AppState.products.map(prod => `
+            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col">
+              <div class="relative h-48 bg-slate-100 p-4 flex items-center justify-center"><img src="${prod.image}" class="max-h-full max-w-full object-contain"></div>
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] text-slate-400 font-medium block">${prod.vendor}</span>
+                  <h4 class="font-heading font-semibold text-slate-900 text-sm mt-0.5">${prod.title}</h4>
+                  <div class="mt-3 flex items-baseline gap-2">
+                    <span class="font-heading font-extrabold text-slate-900 text-lg">$${prod.price.toLocaleString('es-AR')}</span>
+                    <span class="text-xs text-slate-400 line-through">$${prod.originalPrice.toLocaleString('es-AR')}</span>
+                  </div>
+                </div>
+                <button onclick="addToCart('${prod.id}')" class="mt-4 w-full py-2.5 bg-slate-900 hover:bg-brand-500 text-white text-xs font-heading font-semibold rounded-xl transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-cart-plus"></i> Añadir al Carrito
+                </button>
+              </div>
+            </div>`).join('');
+        }
+
+        function renderServices() {
+          const container = document.getElementById('marketplaceServicesContainer');
+          if (!container) return;
+          container.innerHTML = AppState.services.map(serv => `
+            <div class="p-5 bg-white rounded-3xl border border-slate-200/90 shadow-xs flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
+              <div>
+                <span class="text-[11px] font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-md">${serv.badge}</span>
+                <h4 class="font-heading font-bold text-slate-900 text-base mt-1">${serv.title}</h4>
+                <p class="text-xs text-slate-500">${serv.provider} · 📍 ${serv.zone}</p>
+              </div>
+              <div class="sm:text-right">
+                <span class="font-heading font-extrabold text-slate-900 text-lg block">$${serv.pricePerHour.toLocaleString('es-AR')}</span>
+                <button onclick="openBookingServiceModal('${serv.id}')" class="mt-2 px-4 py-2 bg-brand-500 text-white font-heading font-bold text-xs rounded-xl">Reservar Turno</button>
+              </div>
+            </div>`).join('');
+        }
+
+        let activeCartCoupon = null;
+        const FREE_SHIPPING_THRESHOLD = 35000;
+        const BASE_SHIPPING_COST = 2500;
+
+        window.addToCart = function(productId) {
+          const product = AppState.products.find(p => p.id === productId);
+          if (!product) return;
+          const existing = AppState.cart.find(item => item.id === productId);
+          if (existing) existing.qty += 1;
+          else AppState.cart.push({ id: product.id, title: product.title, price: product.price, vendor: product.vendor, image: product.image, qty: 1 });
+          updateCartBadge();
+          showToast(`"${product.title}" agregado al carrito 🛍️`, 'success');
+        };
+
+        window.changeCartItemQty = function(productId, delta) {
+          const idx = AppState.cart.findIndex(i => i.id === productId);
+          if (idx === -1) return;
+          AppState.cart[idx].qty += delta;
+          if (AppState.cart[idx].qty <= 0) AppState.cart.splice(idx, 1);
+          updateCartBadge();
+          renderCart();
+        };
+
+        window.removeFromCart = function(productId) {
+          AppState.cart = AppState.cart.filter(i => i.id !== productId);
+          updateCartBadge();
+          renderCart();
+        };
+
+        window.clearCart = function() {
+          AppState.cart = [];
+          activeCartCoupon = null;
+          updateCartBadge();
+          renderCart();
+        };
+
+        window.applyCartCoupon = function() {
+          const code = (document.getElementById('cartCouponInput')?.value || '').trim().toUpperCase();
+          if (code === 'PATITAS10' || code === 'RIOCUARTO') {
+            activeCartCoupon = code;
+            showToast('¡Cupón aplicado! 10% de descuento 🎉', 'success');
+          } else {
+            activeCartCoupon = null;
+            showToast('Cupón inválido. Probá con PATITAS10', 'error');
+          }
+          renderCart();
+        };
+
+        function calculateCartTotals() {
+          const subtotal = AppState.cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+          const discount = activeCartCoupon ? Math.round(subtotal * 0.10) : 0;
+          const afterDiscount = subtotal - discount;
+          const isFreeShipping = afterDiscount >= FREE_SHIPPING_THRESHOLD || subtotal === 0;
+          const shipping = isFreeShipping ? 0 : BASE_SHIPPING_COST;
+          return { subtotal, discount, shipping, total: afterDiscount + shipping, isFreeShipping };
+        }
+
+        window.updateCartBadge = function() {
+          const badge = document.getElementById('cartCountBadge');
+          if (!badge) return;
+          const totalUnits = AppState.cart.reduce((sum, item) => sum + item.qty, 0);
+          badge.textContent = totalUnits;
+          badge.classList.toggle('hidden', totalUnits === 0);
+        };
+
+        window.renderCart = function() {
+          const container = document.getElementById('cartItemsContainer');
+          if (!container) return;
+          const isEmpty = AppState.cart.length === 0;
+          ['clearCartBtn', 'freeShippingBarWrapper', 'cartCouponBox', 'cartSummaryBox', 'cartCheckoutBtn'].forEach(id => {
+            document.getElementById(id)?.classList.toggle('hidden', isEmpty);
+          });
+          if (isEmpty) {
+            container.innerHTML = `<div class="py-8 text-center text-slate-400 text-xs">Tu carrito está vacío</div>`;
+            return;
+          }
+          container.innerHTML = AppState.cart.map(item => `
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+              <div class="min-w-0 flex-1"><h4 class="font-heading font-bold text-xs truncate">${item.title}</h4><span class="text-xs font-bold text-brand-600">$${(item.price * item.qty).toLocaleString('es-AR')}</span></div>
+              <div class="flex items-center gap-1">
+                <button onclick="changeCartItemQty('${item.id}', -1)" class="w-6 h-6 bg-white border rounded">-</button>
+                <span class="text-xs font-bold px-1">${item.qty}</span>
+                <button onclick="changeCartItemQty('${item.id}', 1)" class="w-6 h-6 bg-white border rounded">+</button>
+              </div>
+            </div>`).join('');
+
+          const { subtotal, discount, shipping, total, isFreeShipping } = calculateCartTotals();
+          const pct = Math.min(100, Math.round(((subtotal - discount) / FREE_SHIPPING_THRESHOLD) * 100));
+          document.getElementById('freeShippingProgress').style.width = `${pct}%`;
+          document.getElementById('freeShippingPercent').textContent = `${pct}%`;
+          document.getElementById('freeShippingText').textContent = isFreeShipping ? '🎉 ¡Tenés ENVÍO GRATIS!' : '🚚 Sumá más para envío gratis';
+          document.getElementById('cartSubtotalLabel').textContent = `$${subtotal.toLocaleString('es-AR')}`;
+          document.getElementById('cartShippingLabel').textContent = isFreeShipping ? 'GRATIS' : `$${shipping.toLocaleString('es-AR')}`;
+          document.getElementById('cartTotalLabel').textContent = `$${total.toLocaleString('es-AR')}`;
+          document.getElementById('cartDiscountRow').classList.toggle('hidden', discount === 0);
+          document.getElementById('cartDiscountLabel').textContent = `-$${discount.toLocaleString('es-AR')}`;
+        };
+
+        window.openCartModal = function() {
+          renderCart();
+          const modal = document.getElementById('cartModal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        };
+
+        window.closeCartModal = function() {
+          const modal = document.getElementById('cartModal');
+          if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        };
+
+        window.startCheckout = function() {
+          if (AppState.cart.length === 0) return;
+          requireAuth(() => {
+            closeCartModal();
+            updateCheckoutDynamicFields();
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }, 'Iniciá sesión para confirmar tu pedido.');
+        };
+
+        window.closeCheckoutModal = function() {
+          const modal = document.getElementById('checkoutModal');
+          if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        };
+
+        window.updateCheckoutDynamicFields = function() {
+          const delivery = document.getElementById('chkDeliveryMethod').value;
+          const payment = document.getElementById('chkPaymentMethod').value;
+          const { subtotal, discount, shipping } = calculateCartTotals();
+          const finalShipping = delivery === 'pickup' ? 0 : shipping;
+          const finalTotal = (subtotal - discount) + finalShipping;
+          document.getElementById('chkAddressWrapper').classList.toggle('hidden', delivery === 'pickup');
+          document.getElementById('chkPaymentDetailsBox').innerHTML = payment === 'mercadopago'
+            ? '<p class="font-semibold">Alias: MRPATITAS.RIOCUARTO</p>'
+            : '<p class="font-semibold">Pago coordinado al confirmar</p>';
+          document.getElementById('chkFinalTotal').textContent = `$${finalTotal.toLocaleString('es-AR')}`;
+        };
+
+        window.processCheckoutOrder = function(e) {
+          e.preventDefault();
+          AppState.cart = [];
+          updateCartBadge();
+          closeCheckoutModal();
+          document.getElementById('orderIdSpan').textContent = 'MP-' + Math.floor(100000 + Math.random() * 900000);
+          const successModal = document.getElementById('orderSuccessModal');
+          successModal.classList.remove('hidden');
+          successModal.classList.add('flex');
+        };
+
+        window.closeOrderSuccessModal = function() {
+          const modal = document.getElementById('orderSuccessModal');
+          if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        };
+
+        window.openBookingServiceModal = function(serviceId) {
+          const serv = AppState.services.find(s => s.id === serviceId);
+          if (!serv) return;
+          requireAuth(() => {
+            document.getElementById('bookingModalServiceTitle').textContent = serv.title;
+            document.getElementById('bookingModalProvider').textContent = serv.provider;
+            document.getElementById('bookingModalPrice').textContent = `$${serv.pricePerHour.toLocaleString('es-AR')}`;
+            document.getElementById('bookingTimesSlots').innerHTML = serv.availableTimes.map((t, idx) => `
+              <label class="cursor-pointer"><input type="radio" name="bookingTime" value="${t}" class="peer hidden" ${idx === 0 ? 'checked' : ''}>
+              <div class="px-2 py-1.5 rounded-xl text-xs font-semibold text-center border peer-checked:border-brand-500 peer-checked:bg-brand-50">${t}</div></label>`).join('');
+            const modal = document.getElementById('serviceBookingModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }, 'Iniciá sesión para reservar un turno.');
+        };
+
+        window.closeBookingModal = function() {
+          const modal = document.getElementById('serviceBookingModal');
+          if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        };
+
+        window.confirmServiceBooking = function(e) {
+          e.preventDefault();
+          closeBookingModal();
+          showToast('¡Turno reservado con éxito!', 'success');
+        };
+
+        function renderProfile() {
+          const container = document.getElementById('profileContentContainer');
+          if (!container) return;
+          const isLogged = AppState.currentUser && AppState.currentUser.isLogged;
+          const user = AppState.currentUser || { name: 'Invitado / Visitante', email: 'invitado@mrpatitas.org', barrio: 'Río Cuarto, Centro' };
+          container.innerHTML = `
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-4">
+              <h2 class="font-heading font-extrabold text-2xl text-slate-900">${user.name}</h2>
+              <p class="text-xs text-slate-500">📍 ${user.barrio} · ${user.email}</p>
+              ${isLogged
+                ? `<button onclick="logout()" class="px-5 py-2.5 rounded-xl bg-red-50 text-red-600 text-xs font-bold">Cerrar Sesión</button>`
+                : `<button onclick="openAuthModal('login')" class="px-6 py-3 rounded-xl bg-brand-500 text-white text-xs font-bold">Iniciar Sesión</button>`}
+            </div>`;
+        }
+
+        window.toggleFavorite = function(id) {
+          const index = AppState.favorites.indexOf(id);
+          if (index > -1) {
+            AppState.favorites.splice(index, 1);
+            showToast('Eliminado de guardados.', 'info');
+          } else {
+            AppState.favorites.push(id);
+            showToast('Añadido a guardados.', 'success');
+          }
+          renderPetCards();
+        };
+
+        function renderFavorites() {
+          const container = document.getElementById('favoritesListContainer');
+          if (!container) return;
+          const favPets = AppState.pets.filter(p => AppState.favorites.includes(p.id));
+          if (favPets.length === 0) {
+            container.innerHTML = `<div class="col-span-full py-12 text-center bg-white rounded-3xl border border-dashed text-slate-400 text-xs">No tenés mascotas guardadas</div>`;
+            return;
+          }
+          container.innerHTML = favPets.map(pet => `
+            <div onclick="openPetDetail('${pet.id}')" class="p-4 bg-white rounded-3xl border border-slate-200 flex items-center justify-between cursor-pointer">
+              <div class="flex items-center gap-3"><img src="${pet.images[0]}" class="w-14 h-14 rounded-2xl object-cover"><div><h4 class="font-heading font-bold text-sm">${pet.name}</h4><span class="text-xs text-slate-500">${pet.zone}</span></div></div>
+              <i class="fa-solid fa-heart text-brand-500"></i>
+            </div>`).join('');
+        }
+
+        window.showToast = function(message, type = 'info') {
+          const toast = document.getElementById('toastNotification');
+          const toastMsg = document.getElementById('toastMessage');
+          if (!toast || !toastMsg) return;
+          toastMsg.textContent = message;
+          toast.classList.remove('hidden', 'translate-y-10', 'opacity-0');
+          toast.classList.add('flex', 'translate-y-0', 'opacity-100');
+          setTimeout(() => {
+            toast.classList.add('translate-y-10', 'opacity-0');
+            setTimeout(() => toast.classList.add('hidden'), 300);
+          }, 3000);
+        };
+
+        window.openNotificationsModal = function() {
+          const modal = document.getElementById('notificationsModal');
+          if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+        };
+
+        window.closeNotificationsModal = function() {
+          const modal = document.getElementById('notificationsModal');
+          if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        };
+
+        function setupEventListeners() {
+          document.getElementById('homeSearchInput')?.addEventListener('input', renderPetCards);
+          document.getElementById('reportForm')?.addEventListener('submit', handleReportSubmit);
+          document.getElementById('adoptionApplicationForm')?.addEventListener('submit', submitAdoptionApplication);
+          document.getElementById('serviceBookingForm')?.addEventListener('submit', confirmServiceBooking);
+        }
+
+        function renderApp() {
+          updateHeaderUserPill();
+          renderPetCards();
+          updateCartBadge();
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+      </script>
+    </body>
+    </html>
+  </template>
+
+  <script>
+    // =========================================================================
+    // 2. AQUÍ EDITÁS TUS PROYECTOS Y LINKS DE GITHUB (EN ESPAÑOL "es" E INGLÉS "en")
+    // Buscá la propiedad "projects:" dentro de "es:" y dentro de "en:".
+    // En cada proyecto podés cambiar "repoUrl" por el enlace a tu repositorio.
+    // =========================================================================
+    const i18n = {
+      es: {
+        role_badge: "Desarrolladora de Software & Gestión Digital",
+        nav_about: "Sobre mí",
+        nav_projects: "Proyectos",
+        nav_experience: "Experiencia",
+        nav_skills: "Stack & Redes",
+        btn_pdf: "Descargar CV",
+        hero_status: "Disponible para oportunidades IT & proyectos web",
+        hero_greeting: "Hola, soy",
+        hero_subtitle: "Técnica Superior en Desarrollo de Software • Full-Stack Web, QA & Gestión Digital",
+        hero_bio: "Combino el desarrollo de aplicaciones web modernas (Python/Django, JavaScript/TypeScript, React/Next.js y bases de datos relacionales) con experiencia práctica en diseño UX/UI, aseguramiento de calidad (QA), redes e infraestructura, y gestión operativa.",
+        btn_contact_wsp: "Hablemos por WhatsApp",
+        btn_copy_email: "Copiar Email",
+        toast_copied: "Correo copiado al portapapeles: lucilagiordano5@gmail.com",
+        toast_pdf: "Preparando vista de impresión / PDF...",
+        projects_kicker: "Portafolio",
+        projects_title: "Proyectos Destacados",
+        projects_subtitle: "Aplicaciones web, plataformas full-stack y soluciones digitales desarrolladas.",
+        filter_all: "Todos",
+        filter_fullstack: "Full-Stack",
+        filter_web: "Web & UX/UI",
+        btn_live: "Ver Sitio",
+        btn_demo: "Demo",
+        btn_repo: "Código",
+        demo_modal_badge: "Vista Previa Interactiva (SPA)",
+        demo_modal_close: "Cerrar Demo",
+        exp_kicker: "Experiencia",
+        exp_title: "Trayectoria Profesional",
+        edu_kicker: "Formación",
+        edu_title: "Educación Académica",
+        skills_kicker: "Tecnologías",
+        skills_title: "Stack Técnico, Redes & Herramientas",
+        footer_cta_title: "¿Trabajamos juntos?",
+        footer_cta_sub: "Conectemos en LinkedIn, revisá mis repositorios en GitHub o escribime directo.",
+        footer_rights: "Diseñado y desarrollado con paleta Rose & Obsidian.",
+        projects: [
+          {
+            title: "Spot Web — Agencia & Diseño Digital",
+            category: "web",
+            badge: "Web & Branding",
+            description: "Sitio web institucional orientado a servicios digitales, diseño web moderno y presencia online profesional con enfoque en conversión y experiencia de usuario.",
+            tags: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
+            liveUrl: "https://spotwebcm.netlify.app",
+            repoUrl: "https://github.com/lucilagiordano5-blip",
+            featured: true
+          },
+          {
+            title: "Mr. Patitas — Mascotas Perdidas & SPA",
+            category: "web",
+            badge: "SPA & UX/UI",
+            description: "Single Page Application (SPA) interactiva enfocada principalmente en la problemática de mascotas perdidas, integrando además gestión de adopciones, venta de productos y servicios.",
+            tags: ["SPA", "JavaScript", "CSS3", "Responsive"],
+            liveUrl: "",
+            demoId: "mr-patitas",
+            repoUrl: "https://github.com/LucilaGiordano/Mr.Patitas",
+            featured: true
+          },
+          {
+            title: "Farmacia Podestá — Gestión & Catálogo",
+            category: "fullstack",
+            badge: "Full-Stack & QA",
+            description: "Sistema web integral para gestión de productos farmacéuticos, control de stock, consultas de clientes y pruebas funcionales de calidad.",
+            tags: ["React", "TypeScript", "SQL", "QA Testing"],
+            liveUrl: "",
+            repoUrl: "",
+            featured: true
+          },
+          {
+            title: "Verde-Urbano — Sostenibilidad & Comunidad",
+            category: "web",
+            badge: "Frontend & UX/UI",
+            description: "Plataforma web interactiva dedicada a iniciativas ecológicas urbanas, mapas de puntos verdes y concientización ambiental.",
+            tags: ["Next.js", "Tailwind CSS", "Figma", "UX/UI"],
+            liveUrl: "",
+            repoUrl: "https://github.com/A-galindez/Verde-Urbano",
+            featured: false
+          },
+          {
+            title: "Portfolio & CV Interactivo (Esta Web)",
+            category: "web",
+            badge: "Frontend & UI",
+            description: "Landing page CV bilingüe (ES/EN) con modo claro/oscuro en paleta rosa, filtros de proyectos, visor SPA interactivo embebido y exportación directa a PDF.",
+            tags: ["HTML5", "Tailwind CSS", "JavaScript", "i18n"],
+            liveUrl: "",
+            repoUrl: "https://github.com/lucilagiordano5-blip/Portfolio-CV-Interactivo",
+            featured: true
+          }
+        ],
+        experience: [
+          {
+            role: "Gestión Administrativa, Digital & Desarrollo Web",
+            company: "Estudio Jurídico",
+            period: "Dic 2025 — Actualidad",
+            description: "Desarrollo de la landing page del estudio, gestión de agenda, organización de documentación, prospección (outreach) y creación de contenido digital."
+          }
+        ],
+        education: [
+          {
+            degree: "Tecnicatura Superior en Desarrollo de Software",
+            institution: "ITEC Río Cuarto",
+            period: "Finalizada (Título en trámite)",
+            details: "Formación integral en programación orientada a objetos, desarrollo web full-stack, bases de datos relacionales, ingeniería de software, testing QA y redes."
+          }
+        ],
+        skillGroups: [
+          {
+            title: "Frontend & Diseño",
+            icon: "layout",
+            items: ["HTML5 & CSS3", "JavaScript (ES6+)", "TypeScript", "React", "Next.js", "Tailwind CSS", "Figma & Canva"]
+          },
+          {
+            title: "Backend & Bases de Datos",
+            icon: "database",
+            items: ["Python", "Django", "MySQL / SQL", "APIs REST", "Arquitectura MVC"]
+          },
+          {
+            title: "QA, Redes & Gestión Ágil",
+            icon: "network",
+            items: ["QA & Testing Funcional", "Redes & Cisco Packet Tracer (Routing & Switching)", "Git & GitHub", "Trello (Kanban)", "Jira & Scrum"]
+          }
+        ]
+      },
+      en: {
+        role_badge: "Software Developer & Digital Operations",
+        nav_about: "About",
+        nav_projects: "Projects",
+        nav_experience: "Experience",
+        nav_skills: "Stack & Networks",
+        btn_pdf: "Download CV",
+        hero_status: "Open to IT opportunities & web projects",
+        hero_greeting: "Hi, I'm",
+        hero_subtitle: "Higher Technician in Software Development • Full-Stack Web, QA & Digital Management",
+        hero_bio: "I combine modern web application development (Python/Django, JavaScript/TypeScript, React/Next.js, and relational databases) with hands-on experience in UX/UI design, Quality Assurance (QA), networking & routing simulation, and digital operations.",
+        btn_contact_wsp: "Chat on WhatsApp",
+        btn_copy_email: "Copy Email",
+        toast_copied: "Email copied to clipboard: lucilagiordano5@gmail.com",
+        toast_pdf: "Preparing print / PDF view...",
+        projects_kicker: "Portfolio",
+        projects_title: "Featured Projects",
+        projects_subtitle: "Web applications, full-stack platforms, and digital solutions.",
+        filter_all: "All",
+        filter_fullstack: "Full-Stack",
+        filter_web: "Web & UX/UI",
+        btn_live: "Live Site",
+        btn_demo: "Demo",
+        btn_repo: "Code",
+        demo_modal_badge: "Interactive Preview (SPA)",
+        demo_modal_close: "Close Demo",
+        exp_kicker: "Career",
+        exp_title: "Work Experience",
+        edu_kicker: "Education",
+        edu_title: "Academic Background",
+        skills_kicker: "Technologies",
+        skills_title: "Tech Stack, Networking & Tools",
+        footer_cta_title: "Let's work together?",
+        footer_cta_sub: "Connect with me on LinkedIn, check out my GitHub repositories, or send me a direct message.",
+        footer_rights: "Designed & built with Rose & Obsidian palette.",
+        projects: [
+          {
+            title: "Spot Web — Digital Agency & Web Design",
+            category: "web",
+            badge: "Web & Branding",
+            description: "Institutional website focused on digital services, modern web design, and professional online presence built for conversion and smooth UX.",
+            tags: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
+            liveUrl: "https://spotwebcm.netlify.app",
+            repoUrl: "https://github.com/lucilagiordano5-blip",
+            featured: true
+          },
+          {
+            title: "Mr. Patitas — Lost Pets & SPA",
+            category: "web",
+            badge: "SPA & UX/UI",
+            description: "Interactive Single Page Application (SPA) primarily focused on solving the lost pets problem, also integrating pet adoptions, product sales, and services.",
+            tags: ["SPA", "JavaScript", "CSS3", "Responsive"],
+            liveUrl: "",
+            demoId: "mr-patitas",
+            repoUrl: "https://github.com/LucilaGiordano/Mr.Patitas",
+            featured: true
+          },
+          {
+            title: "Farmacia Podestá — Pharmacy Management",
+            category: "fullstack",
+            badge: "Full-Stack & QA",
+            description: "Comprehensive web system for pharmaceutical product catalogs, inventory tracking, customer inquiries, and functional QA testing.",
+            tags: ["React", "TypeScript", "SQL", "QA Testing"],
+            liveUrl: "",
+            repoUrl: "",
+            featured: true
+          },
+          {
+            title: "Verde-Urbano — Urban Sustainability",
+            category: "web",
+            badge: "Frontend & UX/UI",
+            description: "Interactive web platform dedicated to urban ecological initiatives, green-point mapping, and environmental awareness.",
+            tags: ["Next.js", "Tailwind CSS", "Figma", "UX/UI"],
+            liveUrl: "",
+            repoUrl: "https://github.com/A-galindez/Verde-Urbano",
+            featured: false
+          },
+          {
+            title: "Interactive Portfolio & CV (This Site)",
+            category: "web",
+            badge: "Frontend & UI",
+            description: "Bilingual (ES/EN) CV landing page featuring a rose light/dark theme toggle, project filtering, embedded SPA live preview, and direct PDF export.",
+            tags: ["HTML5", "Tailwind CSS", "JavaScript", "i18n"],
+            liveUrl: "",
+            repoUrl: "https://github.com/lucilagiordano5-blip/Portfolio-CV-Interactivo",
+            featured: true
+          }
+        ],
+        experience: [
+          {
+            role: "Administrative, Digital Management & Web Development",
+            company: "Law Firm",
+            period: "Dec 2025 — Present",
+            description: "Development of the firm's landing page, schedule management, document organization, client outreach, and digital content creation."
+          }
+        ],
+        education: [
+          {
+            degree: "Higher Technician in Software Development",
+            institution: "ITEC Río Cuarto",
+            period: "Graduated (Degree in process)",
+            details: "Comprehensive training in object-oriented programming, full-stack web development, relational databases, software engineering, QA testing, and networking."
+          }
+        ],
+        skillGroups: [
+          {
+            title: "Frontend & Design",
+            icon: "layout",
+            items: ["HTML5 & CSS3", "JavaScript (ES6+)", "TypeScript", "React", "Next.js", "Tailwind CSS", "Figma & Canva"]
+          },
+          {
+            title: "Backend & Databases",
+            icon: "database",
+            items: ["Python", "Django", "MySQL / SQL", "REST APIs", "MVC Architecture"]
+          },
+          {
+            title: "QA, Networking & Agile Tools",
+            icon: "network",
+            items: ["QA & Functional Testing", "Networking & Cisco Packet Tracer (Routing & Switching)", "Git & GitHub", "Trello (Kanban)", "Jira & Scrum"]
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // LÓGICA DE RENDERIZADO E INTERACCIÓN (NO HACE FALTA TOCAR NADA DE ACÁ PARA ABAJO)
+    // =========================================================================
+    let currentLang = 'es';
+    let currentFilter = 'all';
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      if (!grid) return;
+
+      const data = i18n[currentLang];
+      const filtered = data.projects.filter(p => currentFilter === 'all' || p.category === currentFilter);
+
+      grid.innerHTML = filtered.map(project => {
+        const liveBtn = project.liveUrl
+          ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition-colors">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>${data.btn_live}</span>
+            </a>`
+          : '';
+
+        const demoBtn = project.demoId
+          ? `<button type="button" onclick="openProjectDemo('${project.demoId}', '${project.title.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white shadow-sm shadow-rose-500/20 transition-all cursor-pointer">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span>${data.btn_demo}</span>
+            </button>`
+          : '';
+
+        const repoBtn = project.repoUrl
+          ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 dark:bg-obsidian-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 hover:bg-rose-100 dark:hover:bg-rose-950 transition-colors">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i>
+              <span>${data.btn_repo}</span>
+            </a>`
+          : '';
+
+        return `
+          <article class="group rounded-3xl p-6 bg-white/90 dark:bg-obsidian-900/90 border border-rose-200/80 dark:border-rose-900/50 shadow-sm hover:shadow-xl hover:shadow-rose-500/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-rose-100 dark:bg-rose-950/90 text-rose-700 dark:text-rose-300">
+                  ${project.badge}
+                </span>
+                ${project.featured ? '<span class="text-rose-500 text-xs font-semibold">★</span>' : ''}
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors mb-2">
+                ${project.title}
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                ${project.description}
+              </p>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                ${project.tags.map(tag => `
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-medium bg-blush-100 dark:bg-obsidian-950 text-rose-800 dark:text-rose-200 border border-rose-200/60 dark:border-rose-900/40">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                ${liveBtn}
+                ${repoBtn}
+                ${demoBtn}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderExperience() {
+      const container = document.getElementById('experienceList');
+      if (!container) return;
+
+      const data = i18n[currentLang];
+      container.innerHTML = data.experience.map(item => `
+        <div class="relative pl-6 border-l-2 border-rose-300 dark:border-rose-800">
+          <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-rose-500 ring-4 ring-blush-50 dark:ring-obsidian-950"></span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 mb-2">
+            ${item.period}
+          </span>
+          <h4 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+            ${item.role}
+          </h4>
+          <p class="text-sm font-semibold text-rose-600 dark:text-rose-400 mb-2">
+            ${item.company}
+          </p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            ${item.description}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    function renderEducation() {
+      const container = document.getElementById('educationList');
+      if (!container) return;
+
+      const data = i18n[currentLang];
+      container.innerHTML = data.education.map(item => `
+        <div class="relative pl-6 border-l-2 border-rose-300 dark:border-rose-800">
+          <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-pink-500 ring-4 ring-blush-50 dark:ring-obsidian-950"></span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 mb-2">
+            ${item.period}
+          </span>
+          <h4 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+            ${item.degree}
+          </h4>
+          <p class="text-sm font-semibold text-rose-600 dark:text-rose-400 mb-2">
+            ${item.institution}
+          </p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            ${item.details}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    function renderSkills() {
+      const container = document.getElementById('skillsGrid');
+      if (!container) return;
+
+      const data = i18n[currentLang];
+      container.innerHTML = data.skillGroups.map(group => `
+        <div class="rounded-3xl p-6 bg-white/90 dark:bg-obsidian-900/90 border border-rose-200/80 dark:border-rose-900/50 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+              <i data-lucide="${group.icon}" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">
+              ${group.title}
+            </h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${group.items.map(skill => `
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-blush-50 dark:bg-obsidian-950 text-slate-700 dark:text-rose-200 border border-rose-200/70 dark:border-rose-900/50">
+                ${skill}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function applyTranslations() {
+      const data = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (data[key]) {
+          el.textContent = data[key];
+        }
+      });
+
+      const langLabel = document.getElementById('langLabel');
+      if (langLabel) {
+        langLabel.textContent = currentLang === 'es' ? 'ES' : 'EN';
+      }
+
+      renderProjects();
+      renderExperience();
+      renderEducation();
+      renderSkills();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3200);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const themeToggleBtn = document.getElementById('themeToggle');
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('cv_theme', isDark ? 'dark' : 'light');
+        });
+      }
+
+      const langToggleBtn = document.getElementById('langToggle');
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', () => {
+          currentLang = currentLang === 'es' ? 'en' : 'es';
+          applyTranslations();
+        });
+      }
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.getAttribute('data-filter') || 'all';
+
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('bg-rose-600', 'text-white', 'shadow-sm');
+            b.classList.add('bg-white', 'dark:bg-obsidian-900', 'text-slate-700', 'dark:text-rose-200');
+          });
+
+          btn.classList.remove('bg-white', 'dark:bg-obsidian-900', 'text-slate-700', 'dark:text-rose-200');
+          btn.classList.add('bg-rose-600', 'text-white', 'shadow-sm');
+
+          renderProjects();
+          if (window.lucide) window.lucide.createIcons();
+        });
+      });
+
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const email = 'lucilagiordano5@gmail.com';
+          const tempInput = document.createElement('input');
+          tempInput.value = email;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+
+          showToast(i18n[currentLang].toast_copied);
+        });
+      }
+
+      const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+      if (downloadPdfBtn) {
+        downloadPdfBtn.addEventListener('click', () => {
+          showToast(i18n[currentLang].toast_pdf);
+          setTimeout(() => {
+            window.print();
+          }, 350);
+        });
+      }
+
+      const closeDemoModalBtn = document.getElementById('closeDemoModalBtn');
+      const demoModal = document.getElementById('demoModal');
+      if (closeDemoModalBtn) {
+        closeDemoModalBtn.addEventListener('click', closeProjectDemo);
+      }
+      if (demoModal) {
+        demoModal.addEventListener('click', (e) => {
+          if (e.target === demoModal) closeProjectDemo();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeProjectDemo();
+      });
+
+      applyTranslations();
+    });
+
+    function openProjectDemo(demoId, title) {
+      const modal = document.getElementById('demoModal');
+      const modalTitle = document.getElementById('demoModalTitle');
+      const iframe = document.getElementById('demoSandboxFrame');
+      const template = document.getElementById(`spa-${demoId}`);
+
+      if (!modal || !iframe || !template) return;
+
+      if (modalTitle) modalTitle.textContent = title;
+      iframe.srcdoc = template.innerHTML;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeProjectDemo() {
+      const modal = document.getElementById('demoModal');
+      const iframe = document.getElementById('demoSandboxFrame');
+      if (!modal) return;
+
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+
+      if (iframe) {
+        iframe.srcdoc = '';
+      }
+    }
+  </script>
+</body>
+</html>
