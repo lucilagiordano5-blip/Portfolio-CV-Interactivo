@@ -67,23 +67,20 @@
 
     /* Clean A4 PDF Print Styles */
     @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
       body {
         background: #ffffff !important;
         color: #0f172a !important;
-        font-size: 11pt;
+        font-size: 10pt;
       }
       .no-print {
         display: none !important;
       }
-      section {
-        padding-top: 1rem !important;
-        padding-bottom: 1rem !important;
-        page-break-inside: avoid;
-      }
-      article, .rounded-3xl {
-        box-shadow: none !important;
-        border: 1px solid #fecdd8 !important;
-        background: #ffffff !important;
+      #printCvSheet {
+        display: block !important;
       }
     }
   </style>
@@ -151,7 +148,7 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 no-print">
 
     <!-- =====================================================================
          HERO / ABOUT SECTION
@@ -366,12 +363,17 @@
   </main>
 
   <!-- =======================================================================
+       HOJA DE CV A4 DEDICADA PARA IMPRESIÓN / EXPORTACIÓN PDF (ATS-FRIENDLY)
+       ======================================================================= -->
+  <div id="printCvSheet" class="hidden bg-white text-slate-900 font-sans max-w-[210mm] mx-auto"></div>
+
+  <!-- =======================================================================
        FOOTER
        ======================================================================= -->
-  <footer class="mt-12 border-t border-rose-200/80 dark:border-rose-900/50 bg-white/70 dark:bg-obsidian-900/70">
+  <footer class="mt-12 border-t border-rose-200/80 dark:border-rose-900/50 bg-white/70 dark:bg-obsidian-900/70 no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="text-center sm:text-left">
-        <h3 data-i18n="footer_cta_title" class="font-display font-bold text-lg text-slate-900 dark:text-white">
+      <div>
+        <h3 data-i18n="footer_cta_title" class="font-display font-extrabold text-xl text-slate-900 dark:text-white">
           ¿Trabajamos juntos?
         </h3>
         <p data-i18n="footer_cta_sub" class="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -411,7 +413,7 @@
     </div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-6 text-center sm:text-left text-xs text-slate-500 dark:text-slate-400">
-      © 2026 Lucila Pilar Giordano. <span data-i18n="footer_rights">Diseñado y desarrollado con paleta Rose & Obsidian.</span>
+      © 2027 Lucila Pilar Giordano.
     </div>
   </footer>
 
@@ -2467,8 +2469,6 @@
   <script>
     // =========================================================================
     // 2. AQUÍ EDITÁS TUS PROYECTOS Y LINKS DE GITHUB (EN ESPAÑOL "es" E INGLÉS "en")
-    // Buscá la propiedad "projects:" dentro de "es:" y dentro de "en:".
-    // En cada proyecto podés cambiar "repoUrl" por el enlace a tu repositorio.
     // =========================================================================
     const i18n = {
       es: {
@@ -2495,6 +2495,7 @@
         btn_live: "Ver Sitio",
         btn_demo: "Demo",
         btn_repo: "Código",
+        btn_api: "API Docs",
         demo_modal_badge: "Vista Previa Interactiva (SPA)",
         demo_modal_close: "Cerrar Demo",
         exp_kicker: "Experiencia",
@@ -2505,47 +2506,57 @@
         skills_title: "Stack Técnico, Redes & Herramientas",
         footer_cta_title: "¿Trabajamos juntos?",
         footer_cta_sub: "Conectemos en LinkedIn, revisá mis repositorios en GitHub o escribime directo.",
-        footer_rights: "Diseñado y desarrollado con paleta Rose & Obsidian.",
         projects: [
           {
-            title: "Spot Web — Agencia & Diseño Digital",
-            category: "web",
-            badge: "Web & Branding",
-            description: "Sitio web institucional orientado a servicios digitales, diseño web moderno y presencia online profesional con enfoque en conversión y experiencia de usuario.",
-            tags: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
-            liveUrl: "https://spotwebcm.netlify.app",
-            repoUrl: "https://github.com/lucilagiordano5-blip",
+            title: "StockMaster — Sistema POS, Stock & Licencias",
+            category: "fullstack",
+            badge: "Desktop & Cloud Auth",
+            description: "Aplicación de escritorio portable (.exe) para gestión de inventario y punto de venta en comercios locales. Opera offline sobre SQLite, genera tickets comerciales en PDF y valida credenciales de licencia vía nube al iniciar.",
+            tags: ["Python", "SQLite", "PyInstaller (.exe)", "PDF Tickets", "Cloud Auth"],
+            liveUrl: "",
+            repoUrl: "https://github.com/lucilagiordano5-blip/Stock-Master",
             featured: true
           },
           {
-            title: "Mr. Patitas — Mascotas Perdidas & SPA",
-            category: "web",
-            badge: "SPA & UX/UI",
-            description: "Single Page Application (SPA) interactiva enfocada principalmente en la problemática de mascotas perdidas, integrando además gestión de adopciones, venta de productos y servicios.",
-            tags: ["SPA", "JavaScript", "CSS3", "Responsive"],
+            title: "Mr. Patitas — Red Comunitaria de Mascotas",
+            category: "fullstack",
+            badge: "Full-Stack & SPA",
+            description: "Plataforma web para reportar mascotas perdidas/encontradas en Río Cuarto con geolocalización en mapa interactivo (Leaflet), adopciones responsables y marketplace local.",
+            tags: ["JavaScript ES6+", "Tailwind CSS", "Leaflet Maps", "SPA"],
             liveUrl: "",
-            demoId: "mr-patitas",
             repoUrl: "https://github.com/LucilaGiordano/Mr.Patitas",
+            demoId: "mr-patitas",
             featured: true
+          },
+          {
+            title: "Verde-Urbano — Comunidad, Blog & Talleres",
+            category: "fullstack",
+            badge: "API REST & Roles",
+            description: "Plataforma web interactiva pensada para el consumo de una API REST (desplegada en Render con documentación). Funciona como blog colaborativo sobre plantas y gestión de talleres comunitarios con distintos roles de usuario.",
+            tags: ["API REST", "Frontend", "Roles", "Vercel & Render"],
+            liveUrl: "https://verde-urbano-two.vercel.app/",
+            apiUrl: "https://verde-urbano-backend.onrender.com/",
+            repoUrl: "https://github.com/A-galindez/Verde-Urbano",
+            featured: true
+          },
+          {
+            title: "Spot Web — Portfolio & Servicios Digitales",
+            category: "web",
+            badge: "Web & UX/UI",
+            description: "Sitio web de presencia digital, diseño UI responsivo y optimización de conversión para proyectos y emprendimientos.",
+            tags: ["HTML5", "CSS3", "Responsive Design", "UI/UX"],
+            liveUrl: "https://spotwebcm.netlify.app",
+            repoUrl: "",
+            featured: false
           },
           {
             title: "Farmacia Podestá — Gestión & Catálogo",
             category: "fullstack",
-            badge: "Full-Stack & QA",
-            description: "Sistema web integral para gestión de productos farmacéuticos, control de stock, consultas de clientes y pruebas funcionales de calidad.",
-            tags: ["React", "TypeScript", "SQL", "QA Testing"],
+            badge: "Sistema Web",
+            description: "Aplicación web orientada a la gestión comercial, organización de productos y atención digital para farmacia.",
+            tags: ["Python", "Django", "SQL", "Bootstrap / Tailwind"],
             liveUrl: "",
             repoUrl: "",
-            featured: true
-          },
-          {
-            title: "Verde-Urbano — Sostenibilidad & Comunidad",
-            category: "web",
-            badge: "Frontend & UX/UI",
-            description: "Plataforma web interactiva dedicada a iniciativas ecológicas urbanas, mapas de puntos verdes y concientización ambiental.",
-            tags: ["Next.js", "Tailwind CSS", "Figma", "UX/UI"],
-            liveUrl: "",
-            repoUrl: "https://github.com/A-galindez/Verde-Urbano",
             featured: false
           },
           {
@@ -2561,10 +2572,22 @@
         ],
         experience: [
           {
-            role: "Gestión Administrativa, Digital & Desarrollo Web",
+            role: "Gestión Administrativa & Digital",
             company: "Estudio Jurídico",
             period: "Dic 2025 — Actualidad",
-            description: "Desarrollo de la landing page del estudio, gestión de agenda, organización de documentación, prospección (outreach) y creación de contenido digital."
+            description: "Gestión integral de agenda, organización y digitalización de documentación legal, prospección de clientes (outreach) y creación de contenido digital."
+          },
+          {
+            role: "Atención Comercial, Pedidos & Control de Stock",
+            company: "Empresa Mayorista — Mercado de Abasto",
+            period: "Experiencia Previa",
+            description: "Atención al cliente y toma de pedidos para Río Cuarto y la región, control de inventario/stock y verificación de despacho y salida de mercadería."
+          },
+          {
+            role: "Atención al Público & Manejo de Caja",
+            company: "Local Comercial",
+            period: "Experiencia Previa",
+            description: "Asesoramiento y atención personalizada al cliente, apertura/cierre y arqueo de caja, reposición y organización general del salón comercial."
           }
         ],
         education: [
@@ -2617,6 +2640,7 @@
         btn_live: "Live Site",
         btn_demo: "Demo",
         btn_repo: "Code",
+        btn_api: "API Docs",
         demo_modal_badge: "Interactive Preview (SPA)",
         demo_modal_close: "Close Demo",
         exp_kicker: "Career",
@@ -2627,47 +2651,57 @@
         skills_title: "Tech Stack, Networking & Tools",
         footer_cta_title: "Let's work together?",
         footer_cta_sub: "Connect with me on LinkedIn, check out my GitHub repositories, or send me a direct message.",
-        footer_rights: "Designed & built with Rose & Obsidian palette.",
         projects: [
           {
-            title: "Spot Web — Digital Agency & Web Design",
-            category: "web",
-            badge: "Web & Branding",
-            description: "Institutional website focused on digital services, modern web design, and professional online presence built for conversion and smooth UX.",
-            tags: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
-            liveUrl: "https://spotwebcm.netlify.app",
-            repoUrl: "https://github.com/lucilagiordano5-blip",
-            featured: true
-          },
-          {
-            title: "Mr. Patitas — Lost Pets & SPA",
-            category: "web",
-            badge: "SPA & UX/UI",
-            description: "Interactive Single Page Application (SPA) primarily focused on solving the lost pets problem, also integrating pet adoptions, product sales, and services.",
-            tags: ["SPA", "JavaScript", "CSS3", "Responsive"],
-            liveUrl: "",
-            demoId: "mr-patitas",
-            repoUrl: "https://github.com/LucilaGiordano/Mr.Patitas",
-            featured: true
-          },
-          {
-            title: "Farmacia Podestá — Pharmacy Management",
+            title: "StockMaster — POS, Inventory & Licensing System",
             category: "fullstack",
-            badge: "Full-Stack & QA",
-            description: "Comprehensive web system for pharmaceutical product catalogs, inventory tracking, customer inquiries, and functional QA testing.",
-            tags: ["React", "TypeScript", "SQL", "QA Testing"],
+            badge: "Desktop & Cloud Auth",
+            description: "Portable desktop application (.exe) for local retail inventory and point-of-sale management. Runs offline on SQLite, generates commercial PDF receipts, and validates cloud license credentials on startup.",
+            tags: ["Python", "SQLite", "PyInstaller (.exe)", "PDF Tickets", "Cloud Auth"],
+            liveUrl: "",
+            repoUrl: "https://github.com/lucilagiordano5-blip/Stock-Master",
+            featured: true
+          },
+          {
+            title: "Mr. Patitas — Community Pet Network",
+            category: "fullstack",
+            badge: "Full-Stack & SPA",
+            description: "Web platform to report lost and found pets in Río Cuarto featuring interactive map geolocation (Leaflet), responsible adoptions, and a local marketplace.",
+            tags: ["JavaScript ES6+", "Tailwind CSS", "Leaflet Maps", "SPA"],
+            liveUrl: "",
+            repoUrl: "https://github.com/LucilaGiordano/Mr.Patitas",
+            demoId: "mr-patitas",
+            featured: true
+          },
+          {
+            title: "Verde-Urbano — Community Blog & Workshops",
+            category: "fullstack",
+            badge: "REST API & Roles",
+            description: "Interactive web platform built to consume a custom REST API (deployed on Render with API docs). Features a collaborative plant-knowledge blog and community workshop management with role-based access.",
+            tags: ["REST API", "Frontend", "Role-Based", "Vercel & Render"],
+            liveUrl: "https://verde-urbano-two.vercel.app/",
+            apiUrl: "https://verde-urbano-backend.onrender.com/",
+            repoUrl: "https://github.com/A-galindez/Verde-Urbano",
+            featured: true
+          },
+          {
+            title: "Spot Web — Digital Portfolio & Services",
+            category: "web",
+            badge: "Web & UX/UI",
+            description: "Digital presence website featuring responsive UI design and conversion-focused architecture for businesses and ventures.",
+            tags: ["HTML5", "CSS3", "Responsive Design", "UI/UX"],
+            liveUrl: "https://spotwebcm.netlify.app",
+            repoUrl: "",
+            featured: false
+          },
+          {
+            title: "Farmacia Podestá — Management & Catalog",
+            category: "fullstack",
+            badge: "Web System",
+            description: "Web application focused on commercial management, product organization, and digital customer service for a local pharmacy.",
+            tags: ["Python", "Django", "SQL", "Bootstrap / Tailwind"],
             liveUrl: "",
             repoUrl: "",
-            featured: true
-          },
-          {
-            title: "Verde-Urbano — Urban Sustainability",
-            category: "web",
-            badge: "Frontend & UX/UI",
-            description: "Interactive web platform dedicated to urban ecological initiatives, green-point mapping, and environmental awareness.",
-            tags: ["Next.js", "Tailwind CSS", "Figma", "UX/UI"],
-            liveUrl: "",
-            repoUrl: "https://github.com/A-galindez/Verde-Urbano",
             featured: false
           },
           {
@@ -2683,10 +2717,22 @@
         ],
         experience: [
           {
-            role: "Administrative, Digital Management & Web Development",
+            role: "Administrative & Digital Management",
             company: "Law Firm",
             period: "Dec 2025 — Present",
-            description: "Development of the firm's landing page, schedule management, document organization, client outreach, and digital content creation."
+            description: "Comprehensive schedule management, organization and digitization of legal documentation, client outreach, and digital content creation."
+          },
+          {
+            role: "Customer Service, Order Taking & Inventory Control",
+            company: "Wholesale Produce Distributor (Mercado de Abasto)",
+            period: "Previous Experience",
+            description: "Customer service and order management for Río Cuarto and surrounding areas, inventory/stock control, and verification of outbound merchandise."
+          },
+          {
+            role: "Customer Service & Cashier Operations",
+            company: "Retail Store",
+            period: "Previous Experience",
+            description: "Personalized customer service, cash register management and daily reconciliation, restocking, and day-to-day store operations."
           }
         ],
         education: [
@@ -2752,6 +2798,13 @@
             </a>`
           : '';
 
+        const apiBtn = project.apiUrl
+          ? `<a href="${project.apiUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 dark:bg-obsidian-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 hover:bg-rose-100 dark:hover:bg-rose-950 transition-colors">
+              <i data-lucide="server" class="w-3.5 h-3.5"></i>
+              <span>${data.btn_api}</span>
+            </a>`
+          : '';
+
         return `
           <article class="group rounded-3xl p-6 bg-white/90 dark:bg-obsidian-900/90 border border-rose-200/80 dark:border-rose-900/50 shadow-sm hover:shadow-xl hover:shadow-rose-500/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
             <div>
@@ -2780,6 +2833,7 @@
 
               <div class="flex flex-wrap items-center gap-2 no-print">
                 ${liveBtn}
+                ${apiBtn}
                 ${repoBtn}
                 ${demoBtn}
               </div>
@@ -2863,6 +2917,97 @@
       `).join('');
     }
 
+    function renderPrintableCv() {
+      const sheet = document.getElementById('printCvSheet');
+      if (!sheet) return;
+      const isEs = currentLang === 'es';
+      const data = i18n[currentLang];
+
+      sheet.innerHTML = `
+        <div class="border-b-2 border-rose-600 pb-3 mb-4 flex justify-between items-start gap-4">
+          <div>
+            <h1 class="font-display font-extrabold text-2xl text-slate-900 tracking-tight">Lucila Pilar Giordano</h1>
+            <p class="text-xs font-bold text-rose-700 mt-0.5">${data.hero_subtitle}</p>
+            <p class="text-[11px] text-slate-600 mt-1">Río Cuarto, Córdoba, Argentina • ${isEs ? 'Disponibilidad Remota / Híbrida' : 'Remote / Hybrid Availability'}</p>
+          </div>
+          <div class="text-right text-[10.5px] text-slate-700 space-y-0.5 shrink-0">
+            <p><strong>Email:</strong> lucilagiordano5@gmail.com</p>
+            <p><strong>WhatsApp:</strong> +54 9 358 481-8813</p>
+            <p><strong>LinkedIn:</strong> linkedin.com/in/lucilagiordano27</p>
+            <p><strong>GitHub:</strong> github.com/lucilagiordano5-blip</p>
+            <p><strong>Portfolio Web:</strong> lucilagiordano5-blip.github.io/Portfolio-CV-Interactivo</p>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 border-b border-slate-200 pb-1 mb-1.5">
+            ${isEs ? 'Perfil Profesional' : 'Professional Summary'}
+          </h2>
+          <p class="text-[11px] text-slate-700 leading-relaxed">${data.hero_bio}</p>
+        </div>
+
+        <div class="mb-4">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 border-b border-slate-200 pb-1 mb-2">
+            ${isEs ? 'Proyectos de Software Destacados' : 'Key Software Projects'}
+          </h2>
+          <div class="space-y-2">
+            ${data.projects.slice(0, 4).map(p => `
+              <div>
+                <div class="flex justify-between items-baseline">
+                  <h3 class="text-[11.5px] font-bold text-slate-900">${p.title}</h3>
+                  <span class="text-[10px] font-semibold text-slate-500">${p.tags.join(' • ')}</span>
+                </div>
+                <p class="text-[10.5px] text-slate-700 leading-snug">${p.description}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 border-b border-slate-200 pb-1 mb-2">
+            ${data.exp_title}
+          </h2>
+          <div class="space-y-2">
+            ${data.experience.map(exp => `
+              <div>
+                <div class="flex justify-between items-baseline">
+                  <h3 class="text-[11.5px] font-bold text-slate-900">${exp.role} — <span class="font-semibold text-slate-700">${exp.company}</span></h3>
+                  <span class="text-[10px] font-semibold text-slate-500">${exp.period}</span>
+                </div>
+                <p class="text-[10.5px] text-slate-700 leading-snug">${exp.description}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 border-b border-slate-200 pb-1 mb-1.5">
+              ${data.edu_title}
+            </h2>
+            ${data.education.map(edu => `
+              <div>
+                <h3 class="text-[11px] font-bold text-slate-900">${edu.degree}</h3>
+                <p class="text-[10.5px] font-semibold text-slate-700">${edu.institution} • ${edu.period}</p>
+                <p class="text-[10px] text-slate-600 mt-0.5 leading-snug">${edu.details}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div>
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 border-b border-slate-200 pb-1 mb-1.5">
+              ${isEs ? 'Habilidades Técnicas & Herramientas' : 'Technical Skills & Tools'}
+            </h2>
+            <div class="space-y-1 text-[10.5px] text-slate-700">
+              ${data.skillGroups.map(g => `
+                <p><strong>${g.title}:</strong> ${g.items.join(', ')}</p>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function applyTranslations() {
       const data = i18n[currentLang];
       document.documentElement.lang = currentLang;
@@ -2883,6 +3028,7 @@
       renderExperience();
       renderEducation();
       renderSkills();
+      renderPrintableCv();
 
       if (window.lucide) {
         window.lucide.createIcons();
