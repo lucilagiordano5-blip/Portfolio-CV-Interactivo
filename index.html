@@ -64,25 +64,6 @@
         radial-gradient(at 15% 10%, rgba(244, 63, 94, 0.18) 0px, transparent 50%),
         radial-gradient(at 85% 20%, rgba(219, 39, 119, 0.14) 0px, transparent 45%);
     }
-
-    /* Clean A4 PDF Print Styles */
-    @media print {
-      @page {
-        size: A4 portrait;
-        margin: 12mm 14mm;
-      }
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        font-size: 10pt;
-      }
-      .no-print {
-        display: none !important;
-      }
-      #printCvSheet {
-        display: block !important;
-      }
-    }
   </style>
 </head>
 
@@ -91,7 +72,7 @@
   <!-- =======================================================================
        TOP NAVIGATION BAR
        ======================================================================= -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-blush-50/80 dark:bg-obsidian-950/80 border-b border-rose-200/70 dark:border-rose-900/40 no-print">
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-blush-50/80 dark:bg-obsidian-950/80 border-b border-rose-200/70 dark:border-rose-900/40">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <!-- Brand / Initials -->
       <a href="#about" class="flex items-center gap-2.5 group">
@@ -135,20 +116,21 @@
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
         </button>
 
-        <!-- Download CV PDF -->
-        <button
+        <!-- Download CV PDF (Enlace directo a tu PDF de Canva) -->
+        <a
           id="downloadPdfBtn"
-          type="button"
+          href="Curriculum%20Vitae%20-%20giordano%20lucila.pdf"
+          download="Curriculum Vitae - giordano lucila.pdf"
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-sm shadow-rose-500/25 transition-colors cursor-pointer"
         >
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span data-i18n="btn_pdf">Descargar CV</span>
-        </button>
+        </a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 no-print">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6">
 
     <!-- =====================================================================
          HERO / ABOUT SECTION
@@ -177,7 +159,7 @@
             </p>
 
             <!-- Primary CTA Buttons -->
-            <div class="flex flex-wrap items-center gap-3 no-print">
+            <div class="flex flex-wrap items-center gap-3">
               <a
                 href="https://wa.me/5493584818813"
                 target="_blank"
@@ -283,7 +265,7 @@
         </div>
 
         <!-- Category Filters -->
-        <div class="flex flex-wrap gap-2 no-print">
+        <div class="flex flex-wrap gap-2">
           <button
             type="button"
             data-filter="all"
@@ -363,14 +345,9 @@
   </main>
 
   <!-- =======================================================================
-       HOJA DE CV A4 DEDICADA PARA IMPRESIÓN / EXPORTACIÓN PDF (ATS-FRIENDLY)
-       ======================================================================= -->
-  <div id="printCvSheet" class="hidden bg-white text-slate-900 font-sans max-w-[210mm] mx-auto"></div>
-
-  <!-- =======================================================================
        FOOTER
        ======================================================================= -->
-  <footer class="mt-12 border-t border-rose-200/80 dark:border-rose-900/50 bg-white/70 dark:bg-obsidian-900/70 no-print">
+  <footer class="mt-12 border-t border-rose-200/80 dark:border-rose-900/50 bg-white/70 dark:bg-obsidian-900/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div>
         <h3 data-i18n="footer_cta_title" class="font-display font-extrabold text-xl text-slate-900 dark:text-white">
@@ -381,7 +358,7 @@
         </p>
       </div>
 
-      <div class="flex items-center gap-3 no-print">
+      <div class="flex items-center gap-3">
         <a
           href="https://www.linkedin.com/in/lucilagiordano27"
           target="_blank"
@@ -421,7 +398,7 @@
   <div
     id="toast"
     role="status"
-    class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-rose-600 text-white text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2.5 no-print"
+    class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-rose-600 text-white text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2.5"
   >
     <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-400 dark:text-white shrink-0"></i>
     <span id="toastMessage">Correo copiado al portapapeles</span>
@@ -434,7 +411,7 @@
     id="demoModal"
     role="dialog"
     aria-modal="true"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 bg-slate-950/75 backdrop-blur-sm no-print"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 bg-slate-950/75 backdrop-blur-sm"
   >
     <div class="w-full max-w-6xl h-[90vh] rounded-3xl bg-white dark:bg-obsidian-900 border border-rose-200 dark:border-rose-800/70 shadow-2xl flex flex-col overflow-hidden">
       <div class="px-4 sm:px-6 py-3.5 border-b border-rose-200/80 dark:border-rose-900/50 flex items-center justify-between gap-3 bg-blush-50/90 dark:bg-obsidian-950/90">
@@ -2485,7 +2462,7 @@
         btn_contact_wsp: "Hablemos por WhatsApp",
         btn_copy_email: "Copiar Email",
         toast_copied: "Correo copiado al portapapeles: lucilagiordano5@gmail.com",
-        toast_pdf: "Preparando vista de impresión / PDF...",
+        toast_pdf: "Descargando Curriculum Vitae (PDF)...",
         projects_kicker: "Portafolio",
         projects_title: "Proyectos Destacados",
         projects_subtitle: "Aplicaciones web, plataformas full-stack y soluciones digitales desarrolladas.",
@@ -2563,7 +2540,7 @@
             title: "Portfolio & CV Interactivo (Esta Web)",
             category: "web",
             badge: "Frontend & UI",
-            description: "Landing page CV bilingüe (ES/EN) con modo claro/oscuro en paleta rosa, filtros de proyectos, visor SPA interactivo embebido y exportación directa a PDF.",
+            description: "Landing page CV bilingüe (ES/EN) con modo claro/oscuro en paleta rosa, filtros de proyectos, visor SPA interactivo embebido y descarga directa de CV en PDF.",
             tags: ["HTML5", "Tailwind CSS", "JavaScript", "i18n"],
             liveUrl: "https://lucilagiordano5-blip.github.io/Portfolio-CV-Interactivo/",
             repoUrl: "https://github.com/lucilagiordano5-blip/Portfolio-CV-Interactivo",
@@ -2574,8 +2551,8 @@
           {
             role: "Gestión Administrativa & Digital",
             company: "Estudio Jurídico",
-            period: "Dic 2025 — Actualidad",
-            description: "Gestión integral de agenda, organización y digitalización de documentación legal, prospección de clientes (outreach) y creación de contenido digital."
+            period: "Dic 2025 — Nov 2026",
+            description: "Gestión integral de agenda, organización y digitalización de documentación legal, prospección comercial y creación de contenido digital."
           },
           {
             role: "Atención Comercial, Pedidos & Control de Stock",
@@ -2587,7 +2564,7 @@
             role: "Atención al Público & Manejo de Caja",
             company: "Local Comercial",
             period: "Experiencia Previa",
-            description: "Asesoramiento y atención personalizada al cliente, apertura/cierre y arqueo de caja, reposición y organización general del salón comercial."
+            description: "Asesoramiento y atención personalizada al cliente, apertura/cierre y arqueo diario de caja, reposición y organización general del salón comercial."
           }
         ],
         education: [
@@ -2636,7 +2613,7 @@
         btn_contact_wsp: "Chat on WhatsApp",
         btn_copy_email: "Copy Email",
         toast_copied: "Email copied to clipboard: lucilagiordano5@gmail.com",
-        toast_pdf: "Preparing print / PDF view...",
+        toast_pdf: "Downloading Resume (PDF)...",
         projects_kicker: "Portfolio",
         projects_title: "Featured Projects",
         projects_subtitle: "Web applications, full-stack platforms, and digital solutions.",
@@ -2714,7 +2691,7 @@
             title: "Interactive Portfolio & CV (This Site)",
             category: "web",
             badge: "Frontend & UI",
-            description: "Bilingual (ES/EN) CV landing page featuring a rose light/dark theme toggle, project filtering, embedded SPA live preview, and direct PDF export.",
+            description: "Bilingual (ES/EN) CV landing page featuring a rose light/dark theme toggle, project filtering, embedded SPA live preview, and direct PDF resume download.",
             tags: ["HTML5", "Tailwind CSS", "JavaScript", "i18n"],
             liveUrl: "https://lucilagiordano5-blip.github.io/Portfolio-CV-Interactivo/",
             repoUrl: "https://github.com/lucilagiordano5-blip/Portfolio-CV-Interactivo",
@@ -2725,7 +2702,7 @@
           {
             role: "Administrative & Digital Management",
             company: "Law Firm",
-            period: "Dec 2025 — Present",
+            period: "Dec 2025 — Nov 2026",
             description: "Comprehensive schedule management, organization and digitization of legal documentation, client outreach, and digital content creation."
           },
           {
@@ -2776,7 +2753,7 @@
     };
 
     // =========================================================================
-    // LÓGICA DE RENDERIZADO E INTERACCIÓN (NO HACE FALTA TOCAR NADA DE ACÁ PARA ABAJO)
+    // LÓGICA DE RENDERIZADO E INTERACCIÓN
     // =========================================================================
     let currentLang = 'es';
     let currentFilter = 'all';
@@ -2843,7 +2820,7 @@
                 `).join('')}
               </div>
 
-              <div class="flex flex-wrap items-center gap-2 no-print">
+              <div class="flex flex-wrap items-center gap-2">
                 ${liveBtn}
                 ${apiBtn}
                 ${repoBtn}
@@ -2929,97 +2906,6 @@
       `).join('');
     }
 
-    function renderPrintableCv() {
-      const sheet = document.getElementById('printCvSheet');
-      if (!sheet) return;
-      const isEs = currentLang === 'es';
-      const data = i18n[currentLang];
-
-      sheet.innerHTML = `
-        <div class="border-b-2 border-rose-600 pb-3 mb-4 flex justify-between items-start gap-4">
-          <div>
-            <h1 class="font-display font-extrabold text-2xl text-slate-900 tracking-tight">Lucila Pilar Giordano</h1>
-            <p class="text-xs font-bold text-rose-700 mt-0.5">${data.hero_subtitle}</p>
-            <p class="text-[11px] text-slate-600 mt-1">Río Cuarto, Córdoba, Argentina • ${isEs ? 'Disponibilidad Remota / Híbrida' : 'Remote / Hybrid Availability'}</p>
-          </div>
-          <div class="text-right text-[10.5px] text-slate-700 space-y-0.5 shrink-0">
-            <p><strong>Email:</strong> lucilagiordano5@gmail.com</p>
-            <p><strong>WhatsApp:</strong> +54 9 358 481-8813</p>
-            <p><strong>LinkedIn:</strong> linkedin.com/in/lucilagiordano27</p>
-            <p><strong>GitHub:</strong> github.com/lucilagiordano5-blip</p>
-            <p><strong>Portfolio Web:</strong> lucilagiordano5-blip.github.io/Portfolio-CV-Interactivo</p>
-          </div>
-        </div>
-
-        <div class="mb-4">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 border-b border-slate-200 pb-1 mb-1.5">
-            ${isEs ? 'Perfil Profesional' : 'Professional Summary'}
-          </h2>
-          <p class="text-[11px] text-slate-700 leading-relaxed">${data.hero_bio}</p>
-        </div>
-
-        <div class="mb-4">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 border-b border-slate-200 pb-1 mb-2">
-            ${isEs ? 'Proyectos de Software Destacados' : 'Key Software Projects'}
-          </h2>
-          <div class="space-y-2">
-            ${data.projects.slice(0, 4).map(p => `
-              <div>
-                <div class="flex justify-between items-baseline">
-                  <h3 class="text-[11.5px] font-bold text-slate-900">${p.title}</h3>
-                  <span class="text-[10px] font-semibold text-slate-500">${p.tags.join(' • ')}</span>
-                </div>
-                <p class="text-[10.5px] text-slate-700 leading-snug">${p.description}</p>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="mb-4">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 border-b border-slate-200 pb-1 mb-2">
-            ${data.exp_title}
-          </h2>
-          <div class="space-y-2">
-            ${data.experience.map(exp => `
-              <div>
-                <div class="flex justify-between items-baseline">
-                  <h3 class="text-[11.5px] font-bold text-slate-900">${exp.role} — <span class="font-semibold text-slate-700">${exp.company}</span></h3>
-                  <span class="text-[10px] font-semibold text-slate-500">${exp.period}</span>
-                </div>
-                <p class="text-[10.5px] text-slate-700 leading-snug">${exp.description}</p>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <h2 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 border-b border-slate-200 pb-1 mb-1.5">
-              ${data.edu_title}
-            </h2>
-            ${data.education.map(edu => `
-              <div>
-                <h3 class="text-[11px] font-bold text-slate-900">${edu.degree}</h3>
-                <p class="text-[10.5px] font-semibold text-slate-700">${edu.institution} • ${edu.period}</p>
-                <p class="text-[10px] text-slate-600 mt-0.5 leading-snug">${edu.details}</p>
-              </div>
-            `).join('')}
-          </div>
-
-          <div>
-            <h2 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 border-b border-slate-200 pb-1 mb-1.5">
-              ${isEs ? 'Habilidades Técnicas & Herramientas' : 'Technical Skills & Tools'}
-            </h2>
-            <div class="space-y-1 text-[10.5px] text-slate-700">
-              ${data.skillGroups.map(g => `
-                <p><strong>${g.title}:</strong> ${g.items.join(', ')}</p>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
     function applyTranslations() {
       const data = i18n[currentLang];
       document.documentElement.lang = currentLang;
@@ -3040,7 +2926,6 @@
       renderExperience();
       renderEducation();
       renderSkills();
-      renderPrintableCv();
 
       if (window.lucide) {
         window.lucide.createIcons();
@@ -3114,9 +2999,6 @@
       if (downloadPdfBtn) {
         downloadPdfBtn.addEventListener('click', () => {
           showToast(i18n[currentLang].toast_pdf);
-          setTimeout(() => {
-            window.print();
-          }, 350);
         });
       }
 
